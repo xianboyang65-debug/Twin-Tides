@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071e2c">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>双汐航标 · Twin Tides</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <svg class="icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="map-icon" viewBox="0 0 24 24"><path d="M3 4 9 2l6 3 6-2v17l-6 2-6-3-6 2zM9 2v17m6-14v17"/></symbol>
+      <symbol id="note-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 5 2.3c-1 .9-2 1.1-2 2.7M12 17h.01"/></symbol>
+      <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M8 4 2 10l6 6M3 10h10a8 8 0 0 1 8 8v2"/></symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M3 4v7h7"/></symbol>
+      <symbol id="bulb-icon" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9.7 20h4.6M11 23h2"/></symbol>
+      <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M12 21V3M3.8 11.2 12 3l8.2 8.2"/></symbol>
+      <symbol id="star-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0 14.6 9 23 12l-8.4 3L12 24 9.4 15 1 12l8.4-3Z"/></symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="ship-icon" viewBox="0 0 32 32"><path d="M14 3v18M14 4Q10 14 4 19l10 1Zm3 1v15l12-1Q25 9 17 5ZM2 23h28l-5 5H7Z" fill="currentColor" stroke="currentColor" stroke-width="1"/></symbol>
+      <symbol id="anchor-icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v13m-5-10h10M3 14q2 5 9 7 7-2 9-7m-18 4v-4h4m10 0h4v4"/></symbol>
+      <symbol id="lock-icon" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    </defs>
+  </svg>
+  <div class="surround">
+    <header class="top">
+      <div class="brand">
+        <svg class="crest" viewBox="0 0 58 50" aria-hidden="true">
+          <path d="M6 34a23 23 0 1 1 46 0" fill="none" stroke="#cda664" stroke-width="1.5"/>
+          <path d="M29 3v7m-3-4h6m-14 5 2 4m22-4-2 4M4 25h5m40 0h5" stroke="#ead09b" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M26 13 12 34l14-3Z" fill="#74e1cd"/><path d="M29 10v21l18 4Q38 26 29 10Z" fill="#ffad65"/>
+          <path d="M4 36c9 8 17-8 26 0s16-7 24 0M12 43c6 4 12-6 18 0 5 5 13-5 17-2" stroke="#ffe5b4" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div><h1 id="brand">双汐航标</h1><span id="subbrand">TWIN TIDES</span></div>
+      </div>
+      <nav aria-label="游戏菜单" id="nav">
+        <button id="maps" class="map-button"><svg class="ico"><use href="#map-icon"/></svg><span data-t="maps">海图</span></button>
+        <button id="guide" class="icon-button" aria-label="航海手册" title="航海手册"><svg class="ico"><use href="#note-icon"/></svg></button>
+        <button id="lang" class="language" title="English" lang="en">EN</button>
+      </nav>
+    </header>
+    <main>
+      <div class="summary">
+        <div class="chapter">
+          <div class="folio"><span id="chartno">CHART 01 / 12</span><span class="best-dot" id="bestdot"></span></div>
+          <h2 id="chartname">启灯湾</h2>
+        </div>
+        <div class="meters">
+          <div><span data-t="steps">航步</span><strong id="steps">00</strong></div>
+          <div><span data-t="par">最短</span><strong id="par">03</strong></div>
+        </div>
+      </div>
+      <section class="water" id="water" aria-label="海图">
+        <canvas id="board" width="600" height="600" role="img" tabindex="0" aria-label="双汐航标海图" aria-describedby="spoken instructions">双汐航标需要支持 Canvas 2D 的浏览器。Twin Tides needs Canvas 2D.</canvas>
+        <span id="spoken" class="sr"></span>
+      </section>
+      <div class="status" id="status" role="status" aria-live="polite" aria-atomic="true">
+        <svg class="ico"><use href="#star-icon"/></svg><span id="tip">向右起航，把两艘船送到同色灯塔。</span>
+      </div>
+      <section class="tide" id="tide" aria-label="潮向">
+        <div class="tide-title"><h3 id="phase">顺潮</h3><span id="tide-message">两船同向</span></div>
+        <div class="dial" aria-hidden="true">
+          <div class="current blue">
+            <svg viewBox="0 0 32 32" class="sail"><use href="#ship-icon"/></svg>
+            <svg class="ico heading" id="headA"><use href="#arrow-icon"/></svg>
+          </div>
+          <div class="current amber">
+            <svg viewBox="0 0 32 32" class="sail"><use href="#ship-icon"/></svg>
+            <svg class="ico heading" id="headB"><use href="#arrow-icon"/></svg>
+          </div>
+        </div>
+      </section>
+      <section id="helm" class="helm" aria-label="操舵">
+        <div id="pad" class="pad">
+          <button data-d="U" aria-label="向上"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>W</kbd></button>
+          <button data-d="L" aria-label="向左"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>A</kbd></button>
+          <span class="compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="23" stroke="#aa8e5f" stroke-width="1.2"/>
+              <circle cx="32" cy="32" r="18.5" stroke="#98815a" stroke-dasharray="1.7 4.1"/>
+              <path d="M32 5 36 28 59 32 36 36 32 59 28 36 5 32 28 28Z" fill="#e2bf7a" stroke="#e2bf7a" stroke-linejoin="round"/>
+              <path d="M32 32V5l4 23Zm0 0h27l-23 4Zm0 0v27l-4-23Zm0 0H5l23-4Z" fill="#724f38"/>
+              <circle cx="32" cy="32" r="3.2" stroke="#ffe0a4" fill="#112b36"/>
+            </svg>
+          </span>
+          <button data-d="R" aria-label="向右"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>D</kbd></button>
+          <button data-d="D" aria-label="向下"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>S</kbd></button>
+        </div>
+        <div id="arrived" class="arrived" hidden>
+          <svg class="ico"><use href="#star-icon"/></svg>
+          <button class="primary" id="resume"></button>
+        </div>
+      </section>
+      <div class="bearings" aria-hidden="true">
+        <div class="blue"><i></i><span id="name-a">青帆</span><b id="reading-a"></b></div>
+        <div class="amber"><i></i><span id="name-b">橙帆</span><b id="reading-b"></b></div>
+      </div>
+      <div class="actions">
+        <button id="undo"><svg class="ico"><use href="#undo-icon"/></svg><span data-t="undo">撤回</span></button>
+        <button id="reset"><svg class="ico"><use href="#reset-icon"/></svg><span data-t="reset">重航</span></button>
+        <button id="hint"><svg class="ico"><use href="#bulb-icon"/></svg><span data-t="hint">提示</span></button>
+      </div>
+    </main>
+    <footer>
+      <span id="instructions">滑动海图或用方向键操舵</span>
+      <span class="shortcut" data-t="keys">Z 撤回　R 重航　H 提示　M 海图</span>
+      <span class="save-state" id="save"></span>
+    </footer>
+    <noscript>请启用 JavaScript 进行游戏。Please enable JavaScript to play.</noscript>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="leaf">
+      <button id="close" class="icon-button close" aria-label="关闭"><svg class="ico"><use href="#close-icon"/></svg></button>
+      <div class="chapter">
+        <div class="folio" id="modal-eyebrow"></div>
+        <h2 id="modal-title"></h2>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+  <script src="charts.js"></script>
+  <script src="core.js"></script>
+  <script src="sea.js"></script>
+  <script src="helm.js"></script>
+</body>
+</html>

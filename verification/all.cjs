@@ -1,0 +1,18 @@
+'use strict';
+const {platform,arch,version}=process;
+console.log('Twin Tides · Node '+version+' · '+platform+' '+arch);
+console.log('=== Problem, isolated starter, reference, previous build ===');
+require('./package.cjs');
+console.log('=== Independent rules ===');
+require('./run.cjs');
+console.log('=== Feature dependence ===');
+require('./mechanics.cjs');
+console.log('=== Exact hints at every reachable state ===');
+require('./hints.cjs');
+console.log('=== Presentation contract ===');
+require('./art.cjs');
+console.log('=== Controller doubles ===');
+require('./controls.cjs');
+console.log('=== Archived browser trace ===');
+require('./browser-proof.cjs');
+console.log('COMPLETE · all offline checks passed');

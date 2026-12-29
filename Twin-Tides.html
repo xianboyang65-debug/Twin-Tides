@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071e2c">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>双汐航标 · Twin Tides</title>
+  <link rel="icon" href="data:,">
+  <style>
+:root{
+  color-scheme:dark;
+  --paper:#fcf1d4;--gold:#e7c184;--muted:#9cb6bb;--sub:#c6d7d1;
+  --aqua:#73e8d9;--amber:#ffab65;--lilac:#d6bfff;--line:#52748385;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","STSong","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gap:clamp(30px,4.4vw,68px);
+  --console:clamp(304px,28vw,366px);
+  --view:100vh;--board:min(744px,calc(100vw - var(--console) - var(--gap) - 72px),calc(var(--view) - 165px));
+  --key:clamp(48px,8vh,69px);
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  font:16px/1.45 var(--sans);color:var(--paper);background:#081c2b;
+}
+@supports(height:100dvh){:root{--view:100dvh}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{
+  min-height:var(--view);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;
+  background:radial-gradient(ellipse at 15% 35%,#17475b77,transparent 57%),radial-gradient(ellipse at 94% 6%,#21555761,transparent 54%),linear-gradient(115deg,#051824,#0b2737 52%,#061c2b);
+  padding:calc(18px + var(--safe-top)) 0 calc(16px + var(--safe-bottom));
+  -webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility;
+  overscroll-behavior-y:none;
+}
+body:before {
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(11deg,#c8e1cf04 0 1px,transparent 1px 6px),repeating-linear-gradient(101deg,#82c2c304 0 1px,transparent 1px 5px);
+}
+body:has(dialog[open]){overflow:hidden}
+button{
+  font:inherit;line-height:1.12;color:inherit;cursor:pointer;touch-action:manipulation;
+  -webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:none;border:1px solid transparent;padding:0;outline-offset:4px;
+}
+button:focus-visible,canvas:focus-visible{outline:2px solid #f2d595;outline-offset:4px}
+button:disabled{cursor:default;opacity:.47}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:650;text-wrap:balance}
+svg{display:block;flex:none;pointer-events:none}
+.ico{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.icons,.sr{position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%)}
+.surround{position:relative;min-width:0;width:calc(var(--board) + var(--gap) + var(--console));max-width:calc(100vw - 28px)}
+.top,.brand,nav,.summary,.meters,.status,.tide,.actions,footer{display:flex;align-items:center}
+.top{
+  height:70px;justify-content:space-between;border-bottom:1px solid var(--line);
+  margin-bottom:clamp(14px,2.85vh,28px);padding-bottom:15px;
+}
+.brand{gap:13px}
+.brand .crest{width:57px;height:auto}
+h1{font-size:25px;letter-spacing:.13em}
+html:lang(en) h1{letter-spacing:.01em}
+#subbrand{display:block;color:var(--gold);font:600 10px/1.15 var(--mono);letter-spacing:.31em;margin-top:5px}
+nav{gap:9px}
+nav button,.close{height:44px;min-width:44px;border-radius:8px;color:#d8e4dc;transition:background .15s}
+.icon-button .ico{width:23px;height:23px}
+.map-button{padding:0 15px;font-size:15px;letter-spacing:.04em;color:var(--paper);border-color:#a5bfa649;background:#bce8dd07}
+.language{font:600 15px/1 var(--mono);border-color:var(--line)}
+main>*{min-width:0}
+main{
+  display:grid;min-width:0;width:100%;grid-template-columns:var(--board) minmax(0,1fr);column-gap:var(--gap);
+  grid-template-areas:"water summary" "water tide" "water status" "water helm" "water actions";
+  grid-template-rows:auto auto auto 1fr auto;
+}
+.water{
+  grid-area:water;align-self:center;justify-self:center;position:relative;
+  width:100%;aspect-ratio:1;isolation:isolate;user-select:none;-webkit-user-select:none;
+}
+.water:before{
+  position:absolute;inset:-5px;border-radius:3px;z-index:-1;content:"";pointer-events:none;
+  border:1px solid #c4ac7461;background:#091d27;
+  box-shadow:0 16px 36px #0004,0 0 0 4px #143242,0 0 0 5px #6a89922e;
+}
+/* Ignore the canvas backing bitmap when resolving CSS grid track sizes. */
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;touch-action:none;cursor:crosshair}
+.summary{grid-area:summary;justify-content:space-between;align-self:start;gap:9px;border-bottom:1px solid var(--line);padding:6px 0 clamp(14px,2.5vh,25px)}
+.chapter{min-width:0}
+.folio{color:var(--gold);font:500 12px/1.25 var(--mono);letter-spacing:.14em;white-space:nowrap}
+.best-dot{margin-left:7px;letter-spacing:.06em}
+h2{font-size:clamp(30px,3vw,43px);margin-top:8px;letter-spacing:.045em}
+html:lang(en) h2{font-size:clamp(26px,2.6vw,36px);letter-spacing:0}
+.meters{align-self:flex-end;gap:clamp(14px,1.6vw,26px);text-align:right}
+.meters span{font-size:13px;line-height:1.5;letter-spacing:.08em;color:var(--muted)}
+.meters strong{display:block;font:500 30px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.055em;margin-top:4px}
+#par{color:var(--gold)}
+.status{
+  grid-area:status;gap:10px;align-self:center;line-height:1.6;color:#d2e5de;min-height:3.4em;font-size:16px;
+  text-wrap:pretty;
+}
+.status .ico{color:var(--gold);width:16px;height:16px}
+.status[data-kind=warn]{color:#ffb48f}
+.status[data-kind=alert],.status[data-kind=win]{color:var(--gold)}
+.status[data-kind=hint]{color:#95f2dc}
+.tide{
+  grid-area:tide;justify-content:space-between;gap:12px;padding:clamp(12px,2.6vh,27px) 0 clamp(9px,1.5vh,16px);
+  --tone:var(--aqua);
+}
+.tide.mirror{--tone:var(--lilac)}
+.tide h3{font-size:clamp(25px,2.25vw,32px);color:var(--tone);letter-spacing:.08em}
+html:lang(en) .tide h3{letter-spacing:0}
+.tide-title>span{display:block;margin-top:5px;color:var(--sub);font-size:16px}
+.dial{display:flex;gap:14px;padding-right:4px}
+.current{display:flex;align-items:center;gap:3px}
+.sail{width:32px;height:32px}
+.blue{color:var(--aqua)}.amber{color:var(--amber)}
+.heading{width:26px;height:26px;stroke-width:2.1}
+.heading[data-way=R],[data-d=R] .ico{transform:rotate(90deg)}
+.heading[data-way=L],[data-d=L] .ico{transform:rotate(-90deg)}
+.heading[data-way=D],[data-d=D] .ico{transform:rotate(180deg)}
+.heading[data-way=stop]{opacity:.25;transform:scale(.82)}
+.helm{grid-area:helm;display:grid;place-items:center;min-width:0;padding:16px 0 21px;align-self:stretch}
+.pad{
+  display:grid;gap:6px;grid-template-areas:". U ." "L C R" ". D .";
+  grid-template-columns:repeat(3,var(--key));grid-template-rows:repeat(3,var(--key));
+  position:relative;isolation:isolate;touch-action:none;
+}
+.pad:before{
+  content:"";display:block;position:absolute;z-index:-1;inset:9%;border:1px solid #74969442;border-radius:50%;
+  box-shadow:0 0 0 6px #092330,0 0 0 7px #87aeba2b,inset 0 0 23px #040f1cb0;
+}
+[data-d=U]{grid-area:U}[data-d=L]{grid-area:L}[data-d=R]{grid-area:R}[data-d=D]{grid-area:D}
+[data-d]{
+  border-radius:14px;position:relative;border:1px solid #628c99;
+  background:linear-gradient(#245064,#153848);
+  box-shadow:0 4px 0 #041822,0 7px 9px #0004,inset 0 1px 0 #b7d3dc47;
+  transition:transform .12s,box-shadow .12s,border-color .12s;
+}
+[data-d] .ico{width:41%;height:41%;stroke-width:2.2}
+kbd{position:absolute;bottom:4px;right:6px;color:#cde3dc9e;font:11px/1 var(--mono)}
+.compass{grid-area:C;display:grid;place-items:center}
+.compass svg{width:94%;height:94%}
+[data-d].suggest{
+  color:#082637;background:linear-gradient(#ffedbf,#dcb16a);border-color:#fff1cc;
+  box-shadow:0 4px 0 #7d5637,0 0 22px #f6cb7947;
+}
+[data-d].suggest kbd{color:#443621ac}
+[data-d]:active,[data-d].pressed{transform:translateY(3px);box-shadow:0 1px 1px #00151c;border-color:var(--gold)}
+.arrived{display:grid;justify-items:center;gap:15px}
+.arrived>.ico{color:var(--gold);width:42px;height:42px}
+.actions{grid-area:actions;gap:8px;align-self:end}
+.bearings{display:none}
+/* Show chart references only when the canvas has room for the letter scale. */
+@media(min-width:880px) and (min-height:680px){
+  main{
+    grid-template-areas:"water summary" "water tide" "water status" "water helm" "water bearings" "water actions";
+    grid-template-rows:auto auto auto 1fr auto auto;
+  }
+  .bearings{
+    grid-area:bearings;display:grid;grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--line);padding:14px 0 17px;
+  }
+  .bearings>div{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+  .bearings>div+div{border-left:1px solid var(--line)}
+  .bearings i{width:8px;height:8px;background:currentColor;border-radius:50%}
+  .bearings .amber i{border-radius:1px;transform:rotate(45deg)}
+  .bearings span{font:550 14px/1.3 var(--sans)}
+  .bearings b{font:500 14px/1.3 var(--mono);letter-spacing:.01em;color:var(--paper)}
+}
+@media(min-width:880px) and (min-height:680px) and (max-height:780px){
+  .bearings{padding:11px 0 13px}
+}
+.actions button,.secondary,.primary{
+  min-height:48px;font-size:15px;border-radius:9px;letter-spacing:.03em;
+  padding:8px 12px;transition:background .15s,border-color .15s;
+}
+.actions button,.secondary{border:1px solid #648393a6;background:#173a4b6b;color:#e0ece6}
+.actions button{flex:1;padding:6px 5px;gap:7px;white-space:nowrap}
+.actions button .ico{width:19px;height:19px}
+.actions #hint{color:var(--gold);border-color:#ddb77891}
+.primary{background:linear-gradient(#f5db9e,#d7ae69);color:#102633;font-weight:650;border-color:#f1d59d;box-shadow:inset 0 1px 0 #fee7ac,0 3px 0 #634c31}
+.primary:active{transform:translateY(2px)}
+footer{justify-content:space-between;gap:16px;margin-top:22px;font-size:13px;color:#9bb4ba}
+.shortcut{letter-spacing:.045em}.save-state:empty{display:none}
+dialog{
+  color:var(--paper);width:min(548px,calc(100vw - 30px));max-width:none;max-height:calc(var(--view) - 32px - var(--safe-top) - var(--safe-bottom));
+  margin:auto;border:1px solid #b69f76;padding:5px;background:#0b2332;border-radius:14px;
+  box-shadow:0 32px 80px #0008;overscroll-behavior:contain;
+}
+dialog::backdrop{background:#03131fc9;backdrop-filter:blur(4px)}
+.leaf{position:relative;padding:28px;border:1px solid #65888a8c;border-radius:9px;background:linear-gradient(145deg,#123a48,#0a2435)}
+.close{position:absolute;right:10px;top:10px}
+.leaf .chapter{padding-right:20px}
+.leaf .folio{font-size:13px}
+.leaf h2{font-size:30px;margin-bottom:22px}
+#modal-body p{line-height:1.65;color:#d9e8de;text-wrap:pretty}
+#modal-body p+p{margin-top:8px}
+.marks{color:#e8bf7a;letter-spacing:.1em}
+.route-index{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 15px}
+.route-index button{flex-direction:column;align-items:flex-start;gap:6px;border-radius:7px;min-width:0;padding:11px;background:#08203099;border-color:#668a9259}
+.route-index button .num{display:flex;align-items:center;justify-content:space-between;width:100%;font:14px var(--mono);color:#edcd94}
+.route-index button[aria-current=true]{border-color:#e8be79;background:#3350596b}
+.route-index button:disabled{opacity:.65}
+.route-index .zone{font-weight:600;font-size:15px;line-height:1.22;text-align:left}
+.route-index button small{font-size:13px;color:#aecaca}
+.rulebook{list-style:none;margin:0;padding:0}
+.rulebook li{display:grid;grid-template-columns:38px 1fr;gap:13px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.rulebook li span{color:#dfebe5;line-height:1.58;font-size:15px}
+.rulebook .symbol{font-size:23px;font-weight:700;text-align:center;align-self:start;line-height:1.1;display:flex;justify-content:center}
+.rulebook .symbol .ico{width:26px;height:26px}
+.rulebook .symbol.gold{color:var(--gold)}.rulebook .symbol.mint{color:var(--aqua)}.rulebook .symbol.lilac{color:var(--lilac)}
+.smallprint{font-size:14px!important;color:#b6cfcf!important}
+.dialog-actions{display:flex;gap:12px;margin-top:22px}
+.dialog-actions button{flex:1}
+.leaf .report{display:flex;align-items:center;gap:25px;margin:0 auto 16px;padding:15px 0;border-block:1px solid var(--line)}
+.report .stars{display:flex;gap:6px;color:var(--gold)}
+.report .ico{height:32px;width:32px}
+.report .dimmed{color:#6a929c}
+.report .detail{font-weight:500;font-size:16px}
+@media(hover:hover){
+  button:not(:disabled):is(.map-button,.language,.icon-button,.secondary):hover,.actions button:not(:disabled):hover,.route-index button:not(:disabled):hover{background:#4b758d48;border-color:#b2d3c9a3}
+  [data-d]:hover:not(.suggest){background:linear-gradient(#30627a,#1b4454);border-color:#99c8d1}
+  .primary:hover{filter:brightness(1.08)}
+}
+@media(hover:none){kbd{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(min-width:829px) and (min-height:590px) and (max-height:720px){
+  :root{--board:min(calc(100vw - var(--console) - var(--gap) - 68px),calc(var(--view) - 129px));--key:48px}
+  .top{height:55px;padding-bottom:9px;margin-bottom:14px}
+  .summary{padding:2px 0 12px}.tide{padding:14px 0 4px}
+  .helm{padding:6px 0 12px}
+  .status{font-size:15px;line-height:1.45}
+  footer{font-size:12px;margin-top:13px}
+  body{padding:10px 0}
+  .brand .crest{width:46px}h1{font-size:22px}kbd{display:none}
+}
+@media(max-width:828px) and (min-height:590px),(max-width:567px){
+  :root{--key:clamp(45px,min(13vw,6.5vh),57px);--phone-budget:448px;--vgap:10px;--phone-board:max(220px,calc(var(--view) - var(--phone-budget) - var(--safe-top) - var(--safe-bottom)))}
+  body{padding:calc(10px + var(--safe-top)) 0 calc(10px + var(--safe-bottom))}
+  .surround{width:min(615px,calc(100vw - 30px));max-width:none}
+  .top{height:51px;padding-bottom:7px;margin-bottom:10px}
+  .brand{gap:8px}.brand .crest{width:42px}
+  h1{font-size:21px;letter-spacing:.08em}
+  #subbrand{font-size:9px;margin-top:3px;letter-spacing:.22em}
+  nav{gap:4px}.map-button{padding:0 9px;gap:5px;font-size:14px}
+  nav button{min-width:42px;height:42px}.icon-button .ico{width:22px;height:22px}
+  .language{font-size:14px}
+  main{
+    grid-template-columns:minmax(0,1fr) max(51%,calc(3 * var(--key) + 10px));gap:var(--vgap) 12px;
+    grid-template-areas:"summary summary" "water water" "status status" "tide helm" "actions actions";
+    grid-template-rows:repeat(5,auto);
+  }
+  .summary{padding:0 0 4px;border:0}
+  .folio{font-size:11px;letter-spacing:.08em}
+  h2,html:lang(en) h2{font-size:25px;margin-top:3px}
+  .meters{align-self:center;gap:18px}.meters span{font-size:13px}
+  .meters strong{font-size:23px;margin-top:2px}
+  .water{width:min(615px,calc(100vw - 30px),var(--phone-board));max-width:100%;height:auto;min-height:0}
+  .water:before{inset:-3px;box-shadow:0 8px 20px #0003,0 0 0 2px #143242,0 0 0 3px #6a89922e}
+  .status{font-size:15px;line-height:1.38;min-height:2.78em;justify-content:center;gap:6px}
+  .status .ico{width:14px;height:14px}
+  .tide{padding:4px 0 3px;align-self:center;justify-content:center;flex-direction:column;gap:12px;text-align:center}
+  .tide-title>span{font-size:15px;margin-top:4px}
+  .tide h3{font-size:26px}.dial{gap:10px;padding:0}.sail{width:27px;height:27px}
+  .heading{width:21px;height:21px}.current{gap:3px}
+  .helm{padding:0 0 4px;min-height:calc(3 * var(--key) + 14px)}
+  .pad{gap:5px}
+  [data-d]{border-radius:12px}
+  kbd{display:none}
+  .actions button{min-height:44px;font-size:15px;gap:6px}
+  .actions{gap:7px}
+  .shortcut{display:none}footer{justify-content:center;font-size:13px;margin-top:11px}
+  .leaf{padding:21px 16px}.leaf h2{font-size:26px;margin-top:7px;margin-bottom:16px}
+  .leaf .folio{font-size:12px}
+  .route-index{gap:6px}.route-index button{padding:9px;gap:5px}
+  .route-index .zone{font-size:14px}.route-index button small{font-size:12px}
+  .rulebook li{grid-template-columns:28px 1fr;gap:10px;padding:10px 0}
+  .dialog-actions{gap:8px}.dialog-actions button{min-height:44px;font-size:14px}
+  .leaf .report{gap:13px}.report .ico{height:26px;width:26px}.report .stars{gap:2px}
+}
+@media(max-width:828px) and (min-height:590px) and (max-height:789px),(max-width:567px) and (max-height:789px){
+  :root{--phone-budget:379px;--vgap:8px;--key:clamp(44px,min(13vw,6.4vh),50px)}
+  body{padding-block:calc(7px + var(--safe-top)) calc(7px + var(--safe-bottom))}
+  .top{height:46px;margin-bottom:6px;padding-bottom:4px}
+  .status{font-size:14px;line-height:1.34;min-height:2.72em}
+  footer{display:none}
+}
+@media(max-width:828px) and (min-height:590px) and (max-height:669px),(max-width:567px) and (max-height:669px){
+  :root{--phone-budget:346px;--vgap:6px;--key:44px}
+  body{padding-block:calc(5px + var(--safe-top)) calc(6px + var(--safe-bottom))}
+  .top{height:40px;border:none;padding:0;margin-bottom:6px}
+  .brand .crest{width:36px}h1{font-size:19px}
+  nav button{height:39px}
+  .summary{padding-bottom:2px}.summary h2,html:lang(en) .summary h2{margin-top:1px;font-size:21px}
+  .folio{font-size:10px}.meters{gap:11px}.meters strong{font-size:20px;margin-top:0}
+  .meters span{font-size:12px}
+  .tide .tide-title>span{font-size:14px}.tide h3{font-size:23px}
+  .tide{gap:8px}.pad{gap:4px}.helm{min-height:144px}
+  .status{font-size:14px;min-height:2.5em;line-height:1.25}
+  .actions button{min-height:42px;font-size:14px}
+}
+@media(max-width:374px){
+  nav{gap:1px}.map-button{padding:0 6px}.map-button span{display:none}
+  .brand{gap:6px}h1{font-size:18px}.brand .crest{width:34px}
+  .summary h2,html:lang(en) .summary h2{font-size:20px}
+  .tide h3{font-size:23px}.dial{gap:6px}.current{gap:1px}
+  .tide-title>span{font-size:14px}
+  .route-index{grid-template-columns:repeat(2,1fr)}
+  .actions button{gap:4px}.actions button .ico{width:16px;height:16px}
+}
+@media(min-width:568px) and (max-height:589px){
+  :root{--key:clamp(43px,10vh,52px);--gap:clamp(18px,3.6vw,38px);--console:clamp(276px,40vw,394px);--board:min(calc(100vw - var(--console) - var(--gap) - 40px),calc(var(--view) - 86px - var(--safe-top) - var(--safe-bottom)))}
+  body{padding-block:calc(8px + var(--safe-top)) calc(8px + var(--safe-bottom))}
+  .top{height:45px;margin-bottom:11px;padding-bottom:4px}
+  .brand .crest{width:40px}h1{font-size:19px}#subbrand{font-size:9px;margin-top:2px}
+  nav{gap:5px}nav button{min-width:40px;height:39px}
+  main{
+    grid-template-areas:"water summary summary" "water status status" "water tide helm" "water actions actions";
+    grid-template-rows:auto auto 1fr auto;grid-template-columns:var(--board) minmax(0,1fr) max-content;
+    column-gap:8px;row-gap:6px;
+  }
+  main>.water{width:calc(100% - 8px);justify-self:start}
+  main>:not(.water,.helm){margin-left:calc(var(--gap) - 12px)}
+  .summary{padding:0 0 4px;border:0}.folio{font-size:10px}
+  h2,html:lang(en) h2{font-size:23px;margin-top:2px}
+  .meters{align-self:center;gap:13px}.meters strong{font-size:21px;margin-top:1px}.meters span{font-size:12px}
+  .status{min-height:2.65em;font-size:14px;line-height:1.3;gap:6px}
+  .status .ico{width:13px;height:13px}
+  .tide{flex-direction:column;justify-content:center;align-self:center;text-align:center;gap:10px;padding:0}
+  .tide h3{font-size:23px}.tide-title>span{font-size:14px;margin-top:3px}
+  .dial{gap:8px;padding:0}.sail{width:26px;height:26px}.heading{width:20px;height:20px}.current{gap:2px}
+  .helm{padding:0 0 4px;min-width:calc(var(--key)*3 + 10px)}.pad{gap:4px}[data-d]{border-radius:9px}
+  kbd,footer{display:none}
+  .actions{gap:7px}.actions button{font-size:14px;min-height:42px}
+  .actions button .ico{width:17px;height:17px}
+}
+@media(min-width:568px) and (max-height:357px){
+  :root{--key:40px;--board:min(calc(100vw - var(--console) - var(--gap) - 32px),calc(var(--view) - 55px))}
+  body{padding:3px 0}.top{height:34px;margin-bottom:7px;border:0;padding:0}.brand .crest{width:34px}
+  nav button{height:33px}.language{font-size:14px}
+  main{row-gap:3px}.summary{padding:0}.summary h2,html:lang(en) .summary h2{font-size:20px;margin-top:1px}
+  .actions button{min-height:40px}.status{font-size:14px;line-height:1.23;min-height:2.5em}
+}
+
+</style>
+</head>
+<body>
+  <svg class="icons" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="map-icon" viewBox="0 0 24 24"><path d="M3 4 9 2l6 3 6-2v17l-6 2-6-3-6 2zM9 2v17m6-14v17"/></symbol>
+      <symbol id="note-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 5 2.3c-1 .9-2 1.1-2 2.7M12 17h.01"/></symbol>
+      <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M8 4 2 10l6 6M3 10h10a8 8 0 0 1 8 8v2"/></symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M3 4v7h7"/></symbol>
+      <symbol id="bulb-icon" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9.7 20h4.6M11 23h2"/></symbol>
+      <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M12 21V3M3.8 11.2 12 3l8.2 8.2"/></symbol>
+      <symbol id="star-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0 14.6 9 23 12l-8.4 3L12 24 9.4 15 1 12l8.4-3Z"/></symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="ship-icon" viewBox="0 0 32 32"><path d="M14 3v18M14 4Q10 14 4 19l10 1Zm3 1v15l12-1Q25 9 17 5ZM2 23h28l-5 5H7Z" fill="currentColor" stroke="currentColor" stroke-width="1"/></symbol>
+      <symbol id="anchor-icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v13m-5-10h10M3 14q2 5 9 7 7-2 9-7m-18 4v-4h4m10 0h4v4"/></symbol>
+      <symbol id="lock-icon" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    </defs>
+  </svg>
+  <div class="surround">
+    <header class="top">
+      <div class="brand">
+        <svg class="crest" viewBox="0 0 58 50" aria-hidden="true">
+          <path d="M6 34a23 23 0 1 1 46 0" fill="none" stroke="#cda664" stroke-width="1.5"/>
+          <path d="M29 3v7m-3-4h6m-14 5 2 4m22-4-2 4M4 25h5m40 0h5" stroke="#ead09b" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M26 13 12 34l14-3Z" fill="#74e1cd"/><path d="M29 10v21l18 4Q38 26 29 10Z" fill="#ffad65"/>
+          <path d="M4 36c9 8 17-8 26 0s16-7 24 0M12 43c6 4 12-6 18 0 5 5 13-5 17-2" stroke="#ffe5b4" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div><h1 id="brand">双汐航标</h1><span id="subbrand">TWIN TIDES</span></div>
+      </div>
+      <nav aria-label="游戏菜单" id="nav">
+        <button id="maps" class="map-button"><svg class="ico"><use href="#map-icon"/></svg><span data-t="maps">海图</span></button>
+        <button id="guide" class="icon-button" aria-label="航海手册" title="航海手册"><svg class="ico"><use href="#note-icon"/></svg></button>
+        <button id="lang" class="language" title="English" lang="en">EN</button>
+      </nav>
+    </header>
+    <main>
+      <div class="summary">
+        <div class="chapter">
+          <div class="folio"><span id="chartno">CHART 01 / 12</span><span class="best-dot" id="bestdot"></span></div>
+          <h2 id="chartname">启灯湾</h2>
+        </div>
+        <div class="meters">
+          <div><span data-t="steps">航步</span><strong id="steps">00</strong></div>
+          <div><span data-t="par">最短</span><strong id="par">03</strong></div>
+        </div>
+      </div>
+      <section class="water" id="water" aria-label="海图">
+        <canvas id="board" width="600" height="600" role="img" tabindex="0" aria-label="双汐航标海图" aria-describedby="spoken instructions">双汐航标需要支持 Canvas 2D 的浏览器。Twin Tides needs Canvas 2D.</canvas>
+        <span id="spoken" class="sr"></span>
+      </section>
+      <div class="status" id="status" role="status" aria-live="polite" aria-atomic="true">
+        <svg class="ico"><use href="#star-icon"/></svg><span id="tip">向右起航，把两艘船送到同色灯塔。</span>
+      </div>
+      <section class="tide" id="tide" aria-label="潮向">
+        <div class="tide-title"><h3 id="phase">顺潮</h3><span id="tide-message">两船同向</span></div>
+        <div class="dial" aria-hidden="true">
+          <div class="current blue">
+            <svg viewBox="0 0 32 32" class="sail"><use href="#ship-icon"/></svg>
+            <svg class="ico heading" id="headA"><use href="#arrow-icon"/></svg>
+          </div>
+          <div class="current amber">
+            <svg viewBox="0 0 32 32" class="sail"><use href="#ship-icon"/></svg>
+            <svg class="ico heading" id="headB"><use href="#arrow-icon"/></svg>
+          </div>
+        </div>
+      </section>
+      <section id="helm" class="helm" aria-label="操舵">
+        <div id="pad" class="pad">
+          <button data-d="U" aria-label="向上"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>W</kbd></button>
+          <button data-d="L" aria-label="向左"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>A</kbd></button>
+          <span class="compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="23" stroke="#aa8e5f" stroke-width="1.2"/>
+              <circle cx="32" cy="32" r="18.5" stroke="#98815a" stroke-dasharray="1.7 4.1"/>
+              <path d="M32 5 36 28 59 32 36 36 32 59 28 36 5 32 28 28Z" fill="#e2bf7a" stroke="#e2bf7a" stroke-linejoin="round"/>
+              <path d="M32 32V5l4 23Zm0 0h27l-23 4Zm0 0v27l-4-23Zm0 0H5l23-4Z" fill="#724f38"/>
+              <circle cx="32" cy="32" r="3.2" stroke="#ffe0a4" fill="#112b36"/>
+            </svg>
+          </span>
+          <button data-d="R" aria-label="向右"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>D</kbd></button>
+          <button data-d="D" aria-label="向下"><svg class="ico"><use href="#arrow-icon"/></svg><kbd>S</kbd></button>
+        </div>
+        <div id="arrived" class="arrived" hidden>
+          <svg class="ico"><use href="#star-icon"/></svg>
+          <button class="primary" id="resume"></button>
+        </div>
+      </section>
+      <div class="bearings" aria-hidden="true">
+        <div class="blue"><i></i><span id="name-a">青帆</span><b id="reading-a"></b></div>
+        <div class="amber"><i></i><span id="name-b">橙帆</span><b id="reading-b"></b></div>
+      </div>
+      <div class="actions">
+        <button id="undo"><svg class="ico"><use href="#undo-icon"/></svg><span data-t="undo">撤回</span></button>
+        <button id="reset"><svg class="ico"><use href="#reset-icon"/></svg><span data-t="reset">重航</span></button>
+        <button id="hint"><svg class="ico"><use href="#bulb-icon"/></svg><span data-t="hint">提示</span></button>
+      </div>
+    </main>
+    <footer>
+      <span id="instructions">滑动海图或用方向键操舵</span>
+      <span class="shortcut" data-t="keys">Z 撤回　R 重航　H 提示　M 海图</span>
+      <span class="save-state" id="save"></span>
+    </footer>
+    <noscript>请启用 JavaScript 进行游戏。Please enable JavaScript to play.</noscript>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="leaf">
+      <button id="close" class="icon-button close" aria-label="关闭"><svg class="ico"><use href="#close-icon"/></svg></button>
+      <div class="chapter">
+        <div class="folio" id="modal-eyebrow"></div>
+        <h2 id="modal-title"></h2>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+  <script>
+/* Authored sea charts. The same data ships with the starting point. */
+(function(root) {
+  'use strict';
+  const charts = [
+    {"id":1,"title":["启灯湾","First Light"],"tip":["向右起航，把两艘船送到同色灯塔。","Start east. Match both boats to their lights."],"tide":0,"grid":["#..a.",".A..#","..#..",".B..#","#..b."],"par":3},
+    {"id":2,"title":["借礁角","Reef Point"],"tip":["靠礁的一船会停下，另一船仍能走。","A reef can hold one boat while the other sails."],"tide":0,"grid":["a..B.",".....",".#b..","A.###","....#"],"par":4},
+    {"id":3,"title":["反风岬","Headwind"],"tip":["镜潮开局。橙帆会朝舵令的反向走。","Mirror tide first. Amber sails opposite your order."],"tide":1,"grid":["A##..","...a.",".b...","##..#","#..B."],"par":5},
+    {"id":4,"title":["回声岛","Echo Isle"],"tip":["单船到港仍会移动。借海岸让它留在原地。","Docked boats can move. Use the shore as a brake."],"tide":0,"grid":["#...a",".B#.#",".##.#",".#.A.","b...."],"par":7},
+    {"id":5,"title":["白昼闸","Day Gate"],"tip":["双箭头是顺潮门，顺潮时才能驶入。","Twin arrows mark a gate. Enter on Flow tide."],"tide":0,"grid":[".a.#b",".....",".+..#",".B#.A","#.#.#"],"par":7},
+    {"id":6,"title":["对月峡","Moon Strait"],"tip":["对向箭头是镜潮门。关门不妨碍驶出。","Opposed arrows admit on Mirror. Exit anytime."],"tide":1,"grid":["##....","A..b##","..=.##","#.#..#","...+a#","B....."],"par":9},
+    {"id":7,"title":["静水池","Stillwater"],"tip":["驶入带锚浮标，下一步保持当前潮向。","Enter an anchor tile to keep this tide next turn."],"tide":0,"grid":["a...B","#...#","..~A#","b.#..",".###."],"par":7},
+    {"id":8,"title":["横帆渡","Crossing"],"tip":["停在浮标上不算驶入，再进才会定潮。","An anchor holds on entry, not while staying put."],"tide":1,"grid":[".##..a",".B#..#",".#.+##",".#.###","..~A..","b....."],"par":11},
+    {"id":9,"title":["银线航道","Silver Run"],"tip":["橙帆也能定潮。先看两条船各自的去处。","Amber also triggers anchors. Preview both paths."],"tide":0,"grid":["#A.#.#","##+.b#","...#.#","#..#=.","B~...a","..#..."],"par":12},
+    {"id":10,"title":["断潮岸","Broken Coast"],"tip":["两条航路相交时，不能同格或迎面换位。","Boats cannot share a cell or swap places."],"tide":1,"grid":["b..#.A","#.##~#","#+~..#",".=##.#","a#.+..","...B.#"],"par":15},
+    {"id":11,"title":["雾中三闸","Three Gates"],"tip":["记下过闸时的潮向，试着借礁改掉节拍。","Watch the gates. Use reefs to change the rhythm."],"tide":0,"grid":["..#...A",".#.#.#.","b+.#=.#","..=.~.#","~####B#",".#.##..",".a...##"],"par":17},
+    {"id":12,"title":["尽海之灯","Last Lanterns"],"tip":["两座塔都在西岸。用潮门调开两船的距离。","Both lights are west. Use the gates to space out."],"tide":1,"grid":[".##...#","b.#.#~.",".##A#..",".##+#=.","..~=#..","a+####.","##.B..."],"par":24}
+  ];
+  for (const c of charts) {
+    for(const k of ['title','tip','grid']) Object.freeze(c[k]);
+    Object.freeze(c);
+  }
+  Object.freeze(charts);
+  if (typeof module === 'object' && module.exports) module.exports = charts;
+  else root.Charts = charts;
+}(typeof globalThis === 'object' ? globalThis : this));
+
+</script>
+  <script>
+/* 双汐航标 · deterministic rules. No clocks, DOM or random inputs. */
+(function (root, build) {
+  'use strict';
+  const engine = build();
+  if (typeof module === 'object' && module.exports) module.exports = engine;
+  else root.Tide = engine;
+}(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+  const DIRS = Object.freeze(['U', 'R', 'D', 'L']);
+  const V = Object.freeze({ U:[0,-1], R:[1,0], D:[0,1], L:[-1,0] });
+  Object.values(V).forEach(Object.freeze);
+  const OPP = Object.freeze({ U:'D', D:'U', L:'R', R:'L' });
+  const bound = (n, lo, hi) => Math.min(hi,Math.max(lo,n));
+  const state = (a,b,t) => Object.freeze({a,b,t});
+  function parse(spec) {
+    const n = Array.isArray(spec.grid) ? spec.grid.length : 0;
+    if (n < 3 || n > 9 || ![...spec.grid].every(s => typeof s === 'string' && s.length === n && /^[.#ABab~+=]+$/.test(s))) throw Error('Invalid square chart');
+    if (![0,1].includes(spec.tide)) throw Error('Invalid tide');
+    const flat = spec.grid.join('');
+    for (const code of 'ABab') if (flat.indexOf(code) < 0 || flat.indexOf(code) !== flat.lastIndexOf(code)) throw Error('Expected one '+code);
+    const cells = flat.replace(/[ABab]/g,'.');
+    return Object.freeze({
+      n, cells, starts:state(flat.indexOf('A'),flat.indexOf('B'),spec.tide),
+      goalA:flat.indexOf('a'), goalB:flat.indexOf('b')
+    });
+  }
+  const done = (c,s) => s.a === c.goalA && s.b === c.goalB;
+  const same = (s,t) => s.a === t.a && s.b === t.b && s.t === t.t;
+  const key = (c,s) => (s.a * c.cells.length + s.b) * 2 + s.t;
+  const gateOpen = (g,t) => !(g === '+' && t === 1 || g === '=' && t === 0);
+  function target(c,i,d,t) {
+    const [dx,dy] = V[d];
+    const x = i % c.n + dx, y = Math.floor(i / c.n) + dy;
+    if (x < 0 || y < 0 || x >= c.n || y >= c.n) return i;
+    const j = y*c.n + x, g = c.cells[j];
+    return g === '#' || !gateOpen(g,t) ? i : j;
+  }
+
+  // Evaluate both destinations against the original state, then commit once.
+  function sail(c,s,d) {
+    if (!DIRS.includes(d)) throw Error('Unknown command: '+d);
+    const bDir = s.t ? OPP[d] : d;
+    if (done(c,s)) return {next:s, reason:'won', da:d, db:bDir, a:s.a, b:s.b, hold:false};
+    const a = target(c,s.a,d,s.t), b = target(c,s.b,bDir,s.t);
+    const reason = a === b ? 'clash' :
+      (a === s.b && b === s.a) ? 'swap' :
+      (a === s.a && b === s.b) ? 'blocked' : '';
+    const hold = !reason && ((a !== s.a && c.cells[a] === '~') || (b !== s.b && c.cells[b] === '~'));
+    return {next: reason ? s : state(a,b,hold ? s.t : 1-s.t), reason, da:d, db:bDir, a, b, hold};
+  }
+
+  // Exact, not heuristic. One command has unit cost. IDs include the tide.
+  function shortest(c,start) {
+    if (done(c,start)) return '';
+    const queue = [start], book = new Map([[key(c,start),'']]);
+    for (let head=0; head < queue.length; head++) {
+      const s = queue[head], path = book.get(key(c,s));
+      for (const d of DIRS) {
+        const r = sail(c,s,d);
+        if (r.reason) continue;
+        const id = key(c,r.next);
+        if (book.has(id)) continue;
+        if (done(c,r.next)) return path+d;
+        book.set(id,path+d);
+        queue.push(r.next);
+      }
+    }
+    return null;
+  }
+
+  // The game keeps a history of *valid* states, never of animations.
+  function voyage(c) {
+    const stack = [c.starts];
+    function current() { return stack[stack.length-1]; }
+    return Object.freeze({
+      chart:c, current, steps:()=>stack.length-1, won:()=>done(c,current()),
+      forecast:d=>sail(c,current(),d),
+      move(d) {
+        const action = sail(c,current(),d);
+        if (!action.reason) stack.push(action.next);
+        return action;
+      },
+      undo() { if (stack.length <= 1) return false; stack.pop(); return true; },
+      reset() { stack.length=1; },
+      route:()=>shortest(c,current())
+    });
+  }
+
+  function rating(par,spent) {
+    if (!Number.isSafeInteger(par) || par < 1 || !Number.isSafeInteger(spent) || spent < par) return 0;
+    return spent === par ? 3 : spent - par <= 2 ? 2 : 1;
+  }
+  function progress(json,pars) {
+    let best=[];
+    try {
+      const val=JSON.parse(json);
+      if (val && val.v === 1 && Array.isArray(val.best)) best=val.best;
+    } catch (_) { /* local storage is optional */ }
+    const result=[];
+    for (let i=0; i<pars.length; i++) {
+      const v=best[i];
+      result.push((i === 0 || result[i-1] !== null) && Number.isSafeInteger(v) && v >= pars[i] ? v : null);
+    }
+    return result;
+  }
+  const keys = Object.freeze({
+    arrowup:'U', arrowdown:'D', arrowright:'R', arrowleft:'L',
+    w:'U', a:'L', s:'D', d:'R'
+  });
+  function keyDirection(k) {
+    const name=String(k).toLowerCase();
+    return Object.prototype.hasOwnProperty.call(keys,name)?keys[name]:null;
+  }
+  // All pointer geometry is in chart units, independent of pixel ratio.
+  function gesture(dx,dy,threshold=0.30) {
+    if (!Number.isFinite(dx+dy) || Math.max(Math.abs(dx),Math.abs(dy)) < threshold) return null;
+    if (Math.min(Math.abs(dx),Math.abs(dy)) > Math.max(Math.abs(dx),Math.abs(dy)) * 0.84) return null;
+    return Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'R' : 'L' : dy > 0 ? 'D' : 'U';
+  }
+  function nearCell(c,s,x,y) {
+    if (x<0 || y<0 || x>=c.n || y>=c.n) return null;
+    const dx = Math.floor(x) - s.a % c.n, dy = Math.floor(y) - Math.floor(s.a/c.n);
+    return Math.abs(dx)+Math.abs(dy) === 1 ? gesture(dx,dy) : null;
+  }
+  return Object.freeze({DIRS,V,OPP,parse,done,same,key,gateOpen,sail,shortest,voyage,rating,progress,keyDirection,gesture,nearCell,bound});
+}));
+
+</script>
+  <script>
+/* Hand-built canvas illustrations. World units: each square is 100 by 100. */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports=factory(require('./core'));
+  else root.Sea=factory(root.Tide);
+}(typeof globalThis === 'object'?globalThis:this, function(E) {
+  'use strict';
+  const TAU=Math.PI*2, cos=Math.cos, sin=Math.sin;
+  const CREAM='#fff5d8', INK='#082733', BRASS='#e0bd76', SKY='#54eddf', FIRE='#ff9d52', LILAC='#ceb8ff';
+  const swatches=[
+    {bright:SKY, pale:'#b2fff0', mid:'#18cbb9', deep:'#076773', dark:'#063b47'},
+    {bright:FIRE,pale:'#ffe6b0',mid:'#ff853c',deep:'#ba411f',dark:'#642a21'}
+  ];
+  const span=c=>100*c.n+40;
+  const center=(c,i)=>[20+100*(i%c.n)+50,20+100*Math.floor(i/c.n)+50];
+  const world=(c,x,y)=>[(x*span(c)-20)/100,(y*span(c)-20)/100];
+  function seeded(seed){
+    let n=seed|0;
+    return ()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296;};
+  }
+  // Primitive paths are deliberately independent of images, fonts and DOM APIs.
+  function finish(g,fill,stroke,w) {
+    if(fill){g.fillStyle=fill;g.fill();}
+    if(stroke){g.lineWidth=w||1;g.strokeStyle=stroke;g.stroke();}
+  }
+  function line(g,p,col,w=1) {
+    g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+    finish(g,null,col,w);
+  }
+  function poly(g,p,col,edge,w) {
+    g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+    g.closePath();finish(g,col,edge,w);
+  }
+  function oval(g,x,y,rx,ry,col,edge,w) {
+    g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);finish(g,col,edge,w);
+  }
+  function ring(g,x,y,r,a,b,col,w=1) {
+    g.beginPath();g.arc(x,y,r,a,b);finish(g,null,col,w);
+  }
+  function glow(g,x,y,r,col) {
+    const v=g.createRadialGradient(x,y,0,x,y,r);
+    v.addColorStop(0,col);v.addColorStop(1,col.slice(0,7)+'00');
+    g.fillStyle=v;g.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function fade(g,x,y,dx,dy,stops){
+    const v=g.createLinearGradient(x,y,dx,dy);
+    stops.forEach((s,i)=>v.addColorStop(i/(stops.length-1),s));return v;
+  }
+  function star(g,x,y,r,col){
+    poly(g,[x,y-r,x+.18*r,y-.16*r,x+.78*r,y,x+.18*r,y+.16*r,x,y+r,x-.18*r,y+.16*r,x-.78*r,y,x-.18*r,y-.16*r],col);
+  }
+  function chartRose(g,x,y,r){
+    g.save();g.translate(x,y);g.scale(r/100,r/100);
+    const c='#b7d4b326';
+    for(let i=0;i<4;i++){
+      ring(g,0,0,[20,57,66,96][i],0,TAU,c,0.72);
+    }
+    for(let i=0;i<48;i++){
+      const a=TAU*i/48;const b=i%6?61:54;
+      line(g,[b*cos(a),b*sin(a),65*cos(a),65*sin(a)],c,i%6?.7:1.15);
+    }
+    for(let i=0;i<8;i++){
+      const d=i%2?50:98;
+      poly(g,[0,-d,-7,-7,0,0,7,-7],null,c,.7);
+      poly(g,[0,-d,0,0,7,-7],'#d5e1c813');
+      g.rotate(TAU/8);
+    }
+    g.restore();
+  }
+  function foam(g,x,y,w,col,weight=1.05){
+    g.beginPath();g.moveTo(x-w*.5,y);
+    g.quadraticCurveTo(x-w*.25,y+2.6,x,y-1);
+    g.quadraticCurveTo(x+w*.25,y+2.6,x+w*.5,y);
+    finish(g,null,col,weight);
+  }
+  function background(g,c,id,letters){
+    const len=span(c),edge=len-20, rand=seeded((id+9)*2731);
+    g.lineCap='round';g.lineJoin='round';
+    g.fillStyle=fade(g,0,0,len*.55,len,['#093148','#11536a','#0a354c','#092b42']);
+    g.fillRect(0,0,len,len);
+    glow(g,len*.17,len*.65,len*.68,'#189f9c62');
+    glow(g,len*.70,len*.16,len*.42,'#327b914f');
+    // Sounding contours and compass engraving sit below the play grid.
+    for(let i=0;i<30;i++){
+      g.beginPath();
+      for(let k=0;k<=80;k++){
+        const x=k*len/80;const y=(i-3)*len/23+sin(k*.125+i*.1)*22+cos(k*.39-i*.21)*5;
+        if(k===0)g.moveTo(x,y);else g.lineTo(x,y);
+      }
+      finish(g,null,'#86d5cb0d',.8);
+    }
+    chartRose(g,len*.53,len*.54,len*.435);
+    for(let i=0;i<c.n*c.n*7;i++){
+      const x=rand()*len,y=rand()*len,w=2+rand()*12;
+      line(g,[x,y,x+w,y+rand()*.8],i%2?'#84e6d622':'#06334735',rand()*1.2+.35);
+    }
+    for(let i=0;i<c.n*c.n*1.4;i++){
+      const x=rand()*len, y=rand()*len;
+      foam(g,x,y,13+rand()*14,'#a5f1d727',1.2);
+      if(rand()>.65)foam(g,x+3,y+4,11,'#a5f1d720',1.05);
+    }
+    g.save();
+    // The playable square is inset from a brass instrument scale.
+    g.beginPath();g.rect(20,20,len-40,len-40);g.clip();
+    for(let i=0;i<c.cells.length;i++){
+      const [x,y]=center(c,i);
+      if(c.cells[i]==='#')glow(g,x,y,86,'#5cd8ad77');
+      else if(i===c.goalA||i===c.goalB)glow(g,x,y,76,i===c.goalA?'#19f7d331':'#ffb45132');
+      else if((Math.floor(i/c.n)+i%c.n)%2===0){
+        g.fillStyle='#d9f9dc06';g.fillRect(x-50,y-50,100,100);
+      }
+    }
+    for(let i=1;i<c.n;i++) {
+      const x=20+i*100;
+      line(g,[x,20,x,edge],'#a5e0dc61',1.12);line(g,[20,x,edge,x],'#a5e0dc61',1.12);
+      for(let j=1;j<c.n;j++){
+        const y=20+j*100;
+        oval(g,x,y,2.0,2.0,'#9ad9cbac');
+      }
+    }
+    for(let i=0;i<c.cells.length;i++){
+      const [x,y]=center(c,i);
+      if(c.cells[i]==='#')island(g,x,y,rand,i);
+      else if(c.cells[i]==='.')oval(g,x,y,1.55,1.55,'#c0f0de67');
+    }
+    g.restore();
+    const border='#cbb986';
+    g.fillStyle='#052332bc';
+    for(const p of [[0,0,len,20],[0,edge,len,20],[0,0,20,len],[edge,0,20,len]])g.fillRect(...p);
+    g.strokeStyle='#96b8aa75';g.lineWidth=1.2;g.strokeRect(3,3,len-6,len-6);
+    g.strokeStyle='#beb48ac5';g.lineWidth=1.2;g.strokeRect(20,20,len-40,len-40);
+    // Tick marks and registration crosses.
+    for(let j=0;j<4;j++){
+      line(g,[4,34,4,4,34,4],border,1.7);
+      line(g,[12,7,12,17],'#d9c693',1.1);line(g,[7,12,17,12],'#d9c693',1.1);
+      oval(g,12,12,2,2,CREAM);
+      for(let i=1;i<c.n*10;i++){
+        const x=20+i*10;if(i%10===5)continue;
+        line(g,[x,19,x,i%10===0?10:16],i%10===0?'#ebd9abaf':'#abcebe74',1.15);
+      }
+      if(letters) {
+        g.fillStyle='#e9dbb6';g.font='11px ui-monospace, monospace';g.textAlign='center';g.textBaseline='middle';
+        for(let i=0;i<c.n;i++){
+          const k=j>1?c.n-1-i:i;
+          g.save();g.translate(70+i*100,12);g.rotate(-j*Math.PI*.5);
+          g.fillText(j%2===0?String.fromCharCode(65+k):String(k+1),0,0);
+          g.restore();
+        }
+      }
+      g.translate(len,0);g.rotate(Math.PI*.5);
+    }
+  }
+  function island(g,x,y,rand,i){
+    g.save();g.translate(x,y);
+    const key=(i+Math.floor(rand()*5))%5,rx=36+rand()*4,ry=27+rand()*5;
+    const shape=Array.from({length:12},(_,k)=>{
+      const a=k*TAU/12+rand()*.09;
+      const d=.79+.21*rand();
+      return [cos(a)*rx*d,sin(a)*ry*d];
+    });
+    const outline=(s,dx,dy)=>shape.flatMap(([px,py])=>[px*s+dx,py*s+dy]);
+    poly(g,outline(1.27,2,6),'#41b4a66e','#89e3c770',1.4);
+    poly(g,outline(1.13,0,6),'#9be7cba6','#dbf7d9cf',1.7);
+    poly(g,outline(1,1,8),'#102f39','#0a3440',2.8);
+    for(let k=0;k<shape.length/2;k++){
+      const [x1,y1]=shape[k], [x2,y2]=shape[k+1];
+      poly(g,[x1,y1-2,x2,y2-2,x2,y2+7,x1,y1+8],['#294d51','#47675d','#315059','#375b57','#547467','#537661'][k]);
+      line(g,[x1,y1,x1,y1+5],'#153746',1.5);
+    }
+    poly(g,outline(1,0,-2),'#738576','#c2c697',1.5);
+    poly(g,outline(.92,-1,-4),fade(g,-12,-20,2,24,['#c0bb80','#7f926a','#4c7464']));
+    poly(g,outline(.73,-3,-5),'#497463');
+    for(let k=0;k<7;k++) {
+      const px=rand()*37-18,py=rand()*29-17,r=5+rand()*12;
+      oval(g,px,py,r,r*.65,k%2?'#456e56':'#729266');
+    }
+    // Slate clusters with sunlit facets.
+    const stone=(px,py,r)=>{
+      const h=r*.87;
+      poly(g,[px-r,py,px-.6*r,py-h,px+.2*r,py-1.65*h,px+r,py-.15*h,px+.45*r,py+.3*h,px-r*.5,py+.38*h],'#22424b','#233f46',1.1);
+      poly(g,[px-r,py,px-.6*r,py-h,px+.2*r,py-1.65*h,px-r*.4,py+.1*h],'#b0b69a');
+      poly(g,[px-r*.4,py+.1*h,px+.2*r,py-1.65*h,px+.55*r,py-.07*h],'#6c8379');
+    };
+    const scrub=(px,py,r)=>{
+      for(let step=0;step<3;step++) {
+        const d=(step-1)*r*.56;
+        oval(g,px+d,py+1,r*.57,r*.4,'#244a45');
+        oval(g,px+d,py-2-step%2*3,r*.53,r*.55,step===1?'#d3a85b':'#8a9954');
+        oval(g,px+d-1,py-4-step%2*3,r*.29,r*.27,step===1?'#ecd48b':'#b1bd77');
+      }
+    };
+    const pine=(px,py,h)=>{
+      g.save();g.translate(px,py);g.scale(h/30,h/30);
+      oval(g,3,0,7,2.4,'#153f42ac');
+      line(g,[0,-15,0,0],'#453d2c',2.3);
+      for(let layer=0;layer<3;layer++) {
+        const top=layer*6,b=7+top,w=9-layer*1.8;
+        poly(g,[-w,-b,0,-b-14,w,-b,0,-b+2],'#113f42','#123e40',1.4);
+        poly(g,[-w,-b,0,-b-14,-1,-b+1],layer===2?'#a9c774':'#5f9e66');
+      }
+      g.restore();
+    };
+    switch(key) {
+      case 0:
+        stone(8,1,13+rand()*6);stone(20,6,8);stone(-14,11,7);
+        pine(-15,3,27+rand()*10);pine(-6,12,22+rand()*13);pine(6,15,19);
+        break;
+      case 1:
+        pine(13,2,33+rand()*5);pine(2,-4,24);
+        stone(-11,7,18);stone(3,12,9);scrub(16,13,8);
+        break;
+      case 2:
+        stone(-7,-3,20);stone(8,8,19);stone(20,12,6);
+        scrub(-15,12,8);pine(0,16,22);
+        break;
+      case 3:
+        pine(-14,4,22);pine(0,-1,34+rand()*5);pine(10,5,26);
+        stone(21,8,6);stone(-12,14,8);scrub(5,14,9);
+        break;
+      default:
+        stone(14,-3,15);pine(-10,-1,30+rand()*6);
+        pine(-20,10,19);scrub(-3,12,10);stone(16,14,11);
+    }
+    for(let k=0;k<3;k++) {
+      const px=rand()*37-20,py=rand()*6+15;
+      oval(g,px,py,2.8,1.7,'#e1c982');
+    }
+    foam(g,-11,33,19,'#e2f4d9cd',1.6);foam(g,20,27,12,'#d6ffe7cc',1.25);
+    g.restore();
+  }
+  function signal(g,x,y,p,amber,r) {
+    if(amber)poly(g,[x,y-r,x+r,y,x,y+r,x-r,y],p.dark,CREAM,.8);
+    else oval(g,x,y,r*.91,r*.91,p.dark,CREAM,.8);
+  }
+  function tower(g,x,y,amber,sec,occupied,correct) {
+    const p=swatches[+amber], throb=sin(sec*2+(amber?2.8:0));
+    g.save();g.translate(x,y);
+    glow(g,0,0,47,p.bright+'47');
+    for(let k=0;k<4;k++)ring(g,0,0,43,k*TAU/4+.2,k*TAU/4+1.37,correct?CREAM:p.bright,correct?3:1.85);
+    if(occupied){g.translate(-16,-16);g.scale(.65,.65);}
+    if(!occupied) {
+      const angle=amber?.58:-.58, lean=.13*sin(sec*.65+(amber?0:1.3));
+      g.save();g.translate(0,-21);g.rotate(angle+lean);
+      poly(g,[0,-3,68,-19,68,18,0,3],fade(g,0,0,68,0,[p.pale+'80',p.bright+'16',p.bright+'00']));
+      g.restore();
+    }
+    oval(g,1,26,35,11,'#082c399a','#b4e8c66e',1);
+    oval(g,0,22,29,8,p.dark,'#071f30',2);
+    oval(g,0,18,29,8,'#6b7f77','#a9b897',1.4);
+    for(let i=-2;i<=2;i++){
+      const h=(i+2)%2?8:6;
+      line(g,[i*10,25-Math.abs(i),i*10,25-Math.abs(i)-h],'#28464a',1.1);
+    }
+    poly(g,[-15,20,-8,-16,8,-16,15,20],fade(g,-15,0,14,0,['#faf2d2','#fff8dc','#b9c3a7']),INK,2.25);
+    poly(g,[-13,7,-11,-2,11,-2,13,7],fade(g,-13,0,13,0,[p.bright,p.mid,p.deep]));
+    line(g,[8,-13,12.5,17],'#25434d72',3.4);
+    g.beginPath();g.moveTo(-3,20);g.lineTo(-3,14);g.quadraticCurveTo(0,9,3,14);g.lineTo(3,20);finish(g,INK);
+    signal(g,0,2,p,amber,3.6);
+    poly(g,[-14,-13,14,-13,11,-9,-11,-9],p.deep,INK,1.8);
+    line(g,[-14,-14,14,-14],CREAM,2.1);
+    line(g,[0,-35,0,-39],INK,1.4);
+    oval(g,0,-39,1.65,1.65,BRASS);
+    poly(g,[-11,-27,0,-36,11,-27],p.bright,INK,2);
+    poly(g,[0,-35,3,-27,10,-27],p.deep);
+    g.fillStyle=p.pale;g.fillRect(-8,-27,16,11.6);
+    for(const u of [-8,8])line(g,[u,-27,u,-15],INK,1.9);
+    glow(g,0,-21,19+3*throb,p.bright+'f0');
+    star(g,0,-21,7+throb,'#fff9e5');oval(g,0,-21,2.5,2.5,'#fffded');
+    foam(g,0,33,17,p.pale+'c0',1.7);
+    if(!occupied) {
+      for(let k=0;k<3;k++)line(g,[18+k*3,21+k*.35,18+k*3,17+k*.35],'#f1dfaf',1.65);
+    }
+    g.restore();
+  }
+  function boat(g,x,y,amber,sec,small,correct,moving,dx,dy) {
+    const p=swatches[+amber];
+    g.save();g.translate(x,y);
+    const phase=sec*2.1+(amber?2.4:0);
+    g.translate(small?6:0,(small?11:0)+cos(phase)*1.5);
+    if(small)g.scale(.77,.77);
+    if(moving){
+      g.save();g.rotate(Math.atan2(dy,dx));
+      for(const side of [-1,1]){
+        poly(g,[-7,side*7,-42,side*16,-60,side*12,-18,side*4],fade(g,-63,0,-7,0,[p.pale+'00',p.pale+'b0']));
+        line(g,[-20,side*10,-34,side*14],CREAM,1.65);
+      }
+      g.restore();
+    }
+    glow(g,0,0,49,p.bright+'4d');
+    oval(g,0,26,38,8,'#05283e80');
+    for(const d of [-1,1]) {
+      foam(g,d*22+sin(phase)*1.4,25,20,'#cdf5e1c0',2.2);
+      foam(g,d*12,31,15,p.pale+'b5',1.45);
+    }
+    g.rotate(sin(phase)*.042);
+    // Sailboat silhouette, lapstrake hull and two billowing sails.
+    poly(g,[-35,9,-17,11,19,11,37,5,25,24,-21,24],INK,'#052333',3.4);
+    poly(g,[-31,11,-15,14,18,14,34,8,29,15,20,20,-20,20],p.mid,CREAM,1.25);
+    line(g,[-23,21,20,21],p.deep,3);
+    line(g,[-31,10,18,12,35,6],CREAM,2);
+    for(let i=-1;i<=1;i++)oval(g,i*9,17,1.55,1.55,INK);
+    line(g,[-2,-40,-2,10],INK,4.5);
+    line(g,[-2,-40,-2,10],'#fad198',2);
+    poly(g,[-1,-40,14,-36,0,-31],p.bright,INK,1.3);
+    g.beginPath();g.moveTo(-6,-33);g.quadraticCurveTo(-13,-16,-31,3);
+    g.quadraticCurveTo(-18,0,-6,7);g.closePath();
+    finish(g,fade(g,-25,-20,-5,8,['#eee8bc','#fff9e4','#abbba6']),INK,2.2);
+    g.beginPath();g.moveTo(1,-33);g.quadraticCurveTo(21,-22,30,3);
+    g.quadraticCurveTo(13,1,1,7);g.quadraticCurveTo(7,-10,1,-33);g.closePath();
+    finish(g,fade(g,1,-22,28,-3,[p.pale,p.bright,p.mid]),INK,2.4);
+    g.beginPath();g.moveTo(1,-33);g.quadraticCurveTo(18,-13,20,2);
+    g.lineTo(29,3);g.quadraticCurveTo(20,-21,1,-33);finish(g,p.deep+'93');
+    signal(g,12,-8,p,amber,4.6);
+    g.restore();
+    if(correct){
+      g.save();g.translate(x+28,y-27);
+      oval(g,0,0,11,11,p.dark,CREAM,1.6);
+      line(g,[-5,0,-1,4,6,-5],CREAM,2.7);
+      g.restore();
+    }
+  }
+  function anchor(g,x,y,sec) {
+    g.save();g.translate(x,y+sin(sec*1.9+x)*.8);
+    for(let i=0;i<4;i++)ring(g,0,0,35,TAU*i/4+sec*.15,TAU*i/4+sec*.15+.92,'#dcb67499',1.25);
+    oval(g,0,4,28,28,'#062938');
+    oval(g,0,0,27,27,'#163948','#edd18c',2.2);
+    ring(g,0,0,23,0,TAU,'#907953',1.1);
+    oval(g,0,-12,4,4,null,CREAM,3.1);
+    line(g,[0,-8,0,15],CREAM,3.2);line(g,[-8,-4,8,-4],CREAM,3.1);
+    g.beginPath();g.moveTo(-14,4);g.quadraticCurveTo(-9,13,0,15);g.quadraticCurveTo(9,13,14,4);finish(g,null,CREAM,3.3);
+    for(const d of [-1,1])poly(g,[d*15,1,d*16,9,d*8,5],CREAM);
+    g.restore();
+  }
+  function gate(g,x,y,type,t,sec) {
+    const open=E.gateOpen(type,t), mirror=type==='=', color=mirror?LILAC:'#9debd0';
+    g.save();g.translate(x,y);
+    if(open)glow(g,0,0,47,color+'52');
+    for(const d of [-1,1]){
+      g.fillStyle='#062938be';g.fillRect(d*30-4,-24,10,55);
+      line(g,[d*26,-26,d*36,-26,d*36,26,d*26,26],color,open?2:3);
+      for(const t of [-1,1])oval(g,31*d,26*t,3.5,3.5,open?color:INK,color,1.6);
+    }
+    g.fillStyle=open?'#06374c91':'#172e40ef';g.fillRect(-29,-20,58,40);
+    if(!open){
+      for(let i=-1;i<=1;i++){
+        line(g,[-23+i*16,-19,-8+i*16,19],color+'30',3.2);
+      }
+      for(const u of [-1,1])line(g,[-31,u*19,31,u*19],color,4);
+    }
+    if(!open){
+      // A solid lock distinguishes a shut gate even without color.
+      ring(g,0,21,5.5,Math.PI,TAU,INK,5);
+      ring(g,0,21,5.5,Math.PI,TAU,'#ffe4ad',2.5);
+      poly(g,[-8,21,8,21,8,32,-8,32],'#f2cc88',INK,1.7);
+      oval(g,0,26,1.8,2.25,INK);
+    }
+    for(const j of [-1,1]) {
+      const d=mirror&&j===1?-1:1;
+      const y0=j*7;
+      const p=open?sin(sec*2)*2:0;
+      line(g,[(-14+p)*d,y0,(14+p)*d,y0],color,3.2);
+      line(g,[(8+p)*d,y0-4.8,(14+p)*d,y0,(8+p)*d,y0+4.8],color,3.2);
+    }
+    g.restore();
+  }
+  function vector(g,x,y,dx,dy,col,stop,hint) {
+    g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));
+    const length=stop?41:79, head=stop?7:10;
+    if(!stop){
+      line(g,[29,0,length,0],'#031f33',7.5);
+      line(g,[29,0,length,0],col,3.9);
+      poly(g,[length-head,-head,length+6,0,length-head,head],col,'#052738',1.8);
+      if(hint)ring(g,length+21,0,28,0,TAU,col+'c5',1.6);
+    }else{
+      oval(g,length,0,head+2,head+2,INK,col,1.35);
+      line(g,[length,-5,length,5],col,3.2);
+    }
+    g.restore();
+  }
+  function live(g,c,size,frame){
+    const {s,sec,move,preview,hint,impact,finishPulse}=frame;
+    const n=span(c);
+    g.lineCap='round';g.lineJoin='round';
+    // A sparse field of sun glints recurs under the instruments.
+    g.save();g.beginPath();g.rect(20,20,n-40,n-40);g.clip();
+    for(let i=0;i<16;i++){
+      const x=28+(i*137.701+size*.017)%(n-56)+3*sin(sec*.45+i);
+      const y=28+(i*73.117+17)%(n-56);
+      const a=Math.max(0,sin(sec*1.3+2.48*i));
+      if(a>.5)star(g,x,y,4.2*a,'#e1ffdf79');
+    }
+    for(let i=0;i<c.cells.length;i++){
+      if(c.cells[i]==='~')anchor(g,...center(c,i),sec);
+      else if(c.cells[i]==='+'||c.cells[i]==='=')gate(g,...center(c,i),c.cells[i],s.t,sec);
+    }
+    const occupied=i=>s.a===i||s.b===i;
+    for(let k=0;k<2;k++) {
+      const home=k?c.goalB:c.goalA;
+      tower(g,...center(c,home),!!k,sec,occupied(home),(k?s.b:s.a)===home);
+    }
+    for(let k=0;k<2;k++){
+      const at=k?s.b:s.a, home=k?c.goalB:c.goalA;
+      const [x,y]=center(c,at);
+      let dx=0,dy=0,p=1;
+      if(move){
+        const from=k?move.prev.b:move.prev.a;
+        const [x0,y0]=center(c,from);
+        dx=x-x0;dy=y-y0;p=move.progress;
+      }
+      const onTower=at===c.goalA||at===c.goalB;
+      const px=x-(1-p)*dx,py=y-(1-p)*dy;
+      if(impact && impact.progress<1) {
+        const a=impact.progress;
+        ring(g,x,y,36+a*9,0,TAU,'rgba(255,157,131,'+(1-a)+')',3.2);
+      }
+      boat(g,px,py,!!k,sec,onTower&&p>.68,at===home&&p>.97,(dx!==0||dy!==0)&&p<1,dx,dy);
+      if(!onTower && c.cells[at]!=='.'){
+        const t=c.cells[at];
+        g.save();g.translate(x+31,y+28);g.scale(.41,.41);
+        if(t==='~')anchor(g,0,0,sec);else gate(g,0,0,t,s.t,sec);
+        g.restore();
+      }
+    }
+    if(preview&&!move){
+      for(let k=0;k<2;k++){
+        const from=k?s.b:s.a, dest=k?preview.b:preview.a;
+        const [x,y]=center(c,from), [dx,dy]=E.V[k?preview.db:preview.da];
+        const col=preview.reason?'#ff9f82':swatches[k].pale;
+        vector(g,x,y,dx,dy,col,dest===from,hint);
+      }
+      if(preview.reason==='clash'||preview.reason==='swap'){
+        const [ax,ay]=center(c,preview.a), [bx,by]=center(c,preview.b);
+        const x=(ax+bx)/2,y=(ay+by)/2;
+        oval(g,x,y,13,13,'#762d29',CREAM,1.4);
+        for(const u of [-1,1])line(g,[x-5,y+5*u,x+5,y-5*u],CREAM,3.1);
+      }
+    }
+    if(finishPulse!=null&&finishPulse<1){
+      for(let k=0;k<2;k++){
+        const [x,y]=center(c,k?s.b:s.a);
+        for(let j=0;j<16;j++){
+          const a=j*TAU/16+finishPulse*.2;
+          const r=(32+finishPulse*(42+(j%4)*9));
+          star(g,x+r*cos(a),y+r*sin(a),6*(1-finishPulse),j%2?CREAM:swatches[k].bright);
+        }
+      }
+    }
+    g.restore();
+  }
+  return Object.freeze({span,center,world,background,live});
+}));
+
+</script>
+  <script>
+/* Interface, accessibility, input and motion. The rules are in core.js. */
+(function () {
+  'use strict';
+  const E=window.Tide, Sea=window.Sea, charts=window.Charts;
+  const $=id=>document.getElementById(id);
+  const all=sel=>Array.from(document.querySelectorAll(sel));
+  const board=$('board'), pen=board.getContext('2d',{alpha:false}), diagram=document.createElement('canvas');
+  const modal=$('modal'), body=$('modal-body');
+  const course=charts.map(E.parse), pars=charts.map(c=>c.par);
+  const pad=n=>String(n).padStart(2,'0');
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const storageName='twin-tides.progress.1';
+  const ui={
+    maps:['海图','Charts'],steps:['航步','Moves'],par:['最短','Par'],undo:['撤回','Undo'],reset:['重航','Reset'],hint:['提示','Hint'],
+    keys:['Z 撤回　R 重航　H 提示　M 海图','Z Undo   R Reset   H Hint   M Charts'],
+    U:['向上','Up'],D:['向下','Down'],L:['向左','Left'],R:['向右','Right'],
+    brand:['双汐航标','Twin Tides'],subbrand:['TWIN TIDES','双汐航标'],chart:['海图','Chart'],
+    phase0:['顺潮','Flow tide'],phase1:['镜潮','Mirror tide'],
+    tide0:['双帆同向','Boats move alike'],tide1:['橙帆反向','Amber reverses'],
+    intro0:['向右出发，让双帆同时抵达同色灯塔。','Start right. Match both boats to their lights.'],
+    intro1:['镜潮让橙帆反向。向上操舵，让双帆分开。','Amber reverses. Sail up to split the pair.'],
+    intro2:['又是顺潮。向右，让双帆一同入港。','Flow again. Sail right to reach both lights.'],
+    diverted:['每航行一步就会转潮。需要引航时可用提示。','Tide changes after a move. Use Hint for guidance.'],
+    clash:['两船将挤进同一格。这一步不计。','Same destination. The move is cancelled.'],
+    swap:['两船不能迎面换位。这一步不计。','Head-on swap. The move is cancelled.'],
+    blocked:['两条航路都受阻，潮向和步数不变。','Both routes blocked. No move or tide change.'],
+    won:['双帆到港，航标已点亮。','Both lights reached. Passage complete.'],
+    advance:['下一海图','Next chart'],replay:['再航一次','Sail again'],logbook:['查看航海录','View log'],
+    guide:['航海手册','Field guide'],nav:['游戏菜单','Game menu'],helm:['操舵','Helm'],tide:['潮向','Current tide'],
+    close:['关闭','Close'],return:['返回航行','Back to sea'],
+    restored:['已退回上一步，潮向也已恢复。','Previous positions and tide restored.'],
+    reboot:['回到起点，最佳航步仍保留。','Back to the start. Your best is kept.'],
+    stay0:['驶入定潮浮标，下一步仍是顺潮。','Anchor entered. Flow holds for one more move.'],
+    stay1:['驶入定潮浮标，下一步仍是镜潮。','Anchor entered. Mirror holds for one more move.'],
+    dockA:['青帆已入港，下一步仍可能驶离。','Teal is home but may move again.'],
+    dockB:['橙帆已入港，下一步仍可能驶离。','Amber is home but may move again.'],
+    noRoute:['当前航路不通。可撤回或重新起航。','No route from here. Undo or reset.'],
+    session:['进度仅在本页保留','Progress lasts for this tab only'],
+    instructions:['滑动海图或用方向键操舵','Swipe the chart or steer with arrows'],
+    archive:['航海录','Voyage log'],complete:['群岛通航','All lights reached'],arrival:['双帆到港','Lights reached'],
+    locked:['尚未解锁','Locked'],atSea:['航行中','At sea'],newChart:['可起航','Ready']
+  };
+  let raw='', language=0, canSave=true;
+  try {
+    raw=localStorage.getItem(storageName)||'';
+    if(raw){
+      try {
+        const stored = JSON.parse(raw);
+        if(stored?.v === 1 && stored.language === 1)language=1;
+      } catch (_) { raw=''; } // A damaged record does not mean storage is disabled.
+    }
+  } catch(_){raw='';canSave=false;}
+  const best=E.progress(raw,pars);
+  const tr=id=>ui[id][language];
+  const say=(zh,en)=>language?en:zh;
+  const lastOpen=()=>{const n=best.indexOf(null);return n<0?best.length-1:n;};
+  const stars=()=>best.reduce((s,n,j)=>s+E.rating(pars[j],n),0);
+  const total=()=>best.filter(v=>v!==null).length;
+  const stamp=n=>'✦'.repeat(n);
+  function remember(){
+    try {localStorage.setItem(storageName,JSON.stringify({v:1,best,language}));canSave=true;}
+    catch(_){canSave=false;}
+    $('save').textContent=canSave?'':tr('session');
+  }
+  let index=0, run, chart, hover=null, requested=null, drag=null, pressed=null;
+  let notice=null, eventTimer=0, medalTimer=0, modalType=null, returnFocus=null;
+  let move=null, impact=null, winAt=null, canvasSize=0, raf=0, last=0, activeUntil=0;
+  const intro=[chartState(0,''),chartState(0,'R'),chartState(0,'RU')];
+  function chartState(at,seq){
+    let s=course[at].starts;
+    for(const ch of seq)s=E.sail(course[at],s,ch).next;
+    return s;
+  }
+  function teach(){
+    const n=run.steps();
+    return index===0&&best[0]===null&&n<3&&E.same(run.current(),intro[n])?n:-1;
+  }
+  function suggested(){
+    if(run.won())return null;
+    if(requested)return requested[0];
+    const t=teach();
+    return t>=0?'RUR'[t]:null;
+  }
+  function preview(){
+    const d=run.won()?null:hover||suggested();
+    return d?run.forecast(d):null;
+  }
+  function position(cell){
+    return String.fromCharCode(65+cell%chart.n)+(1+Math.floor(cell/chart.n));
+  }
+  function chartDescription(){
+    const s=run.current();
+    const terrain={'#':[], '+':[], '=':[], '~':[]};
+    for (let i=0;i<chart.cells.length;i++) if(terrain[chart.cells[i]])terrain[chart.cells[i]].push(position(i));
+    const parts=[
+      say('青帆 ','Teal ')+position(s.a)+' → '+position(chart.goalA),
+      say('橙帆 ','Amber ')+position(s.b)+' → '+position(chart.goalB),
+      tr('phase'+s.t),say(run.steps()+' 航步',run.steps()+(run.steps()===1?' move':' moves'))
+    ];
+    for(const [code,names] of Object.entries({'#':['礁石','Reefs'],'+':['顺潮门','Flow gates'],'=':['镜潮门','Mirror gates'],'~':['浮标','Anchors']})){
+      if(terrain[code].length)parts.push(names[language]+' '+terrain[code].join(' '));
+    }
+    return parts.join(' · ');
+  }
+  function setLabels(){
+    document.documentElement.lang=language?'en':'zh-Hans';
+    document.title=tr('brand')+' · '+tr('subbrand');
+    for(const b of all('[data-t]'))b.textContent=tr(b.dataset.t);
+    for(const txt of ['brand','subbrand','instructions'])$(txt).textContent=tr(txt);
+    for(const k of ['guide','nav','helm','close','tide','maps'])$(k).setAttribute('aria-label',tr(k));
+    const languageSwitch=$('lang');languageSwitch.title=language?'简体中文':'English';
+    languageSwitch.textContent=language?'中':'EN';
+    languageSwitch.lang=language?'zh-Hans':'en';
+    languageSwitch.setAttribute('aria-label',languageSwitch.title);
+    for (const [name,key] of [['guide','?'],['maps','M'],['reset','R'],['undo','Z'],['hint','H']]){
+      $(name).title=tr(name)+'  ['+key+']';
+    }
+    for(const b of all('[data-d]')){
+      b.setAttribute('aria-label',tr(b.dataset.d));
+      b.title=tr(b.dataset.d);
+    }
+    $('save').textContent=canSave?'':tr('session');
+  }
+  function updateStatus(){
+    const t=teach();
+    let text,kind='';
+    if(run.won()){
+      kind='win';text=tr('won');
+    }else if(notice){
+      kind=notice.kind;text=tr(notice.id);
+    }else if(requested) {
+      kind='hint';const d=tr(requested[0]);
+      text=say('建议'+d+'。从这里最少还需 '+requested.length+' 步。','Try '+d.toLowerCase()+'. '+requested.length+(requested.length===1?' move left.':' moves left.'));
+    }else if(t>=0){
+      text=tr('intro'+t);
+    }else if(index===0&&run.steps()>0)text=tr('diverted');
+    else text=charts[index].tip[language];
+    $('status').dataset.kind=kind;
+    if($('tip').textContent!==text)$('tip').textContent=text;
+  }
+  function flash(id,kind='alert',ttl=1900) {
+    clearTimeout(eventTimer);notice={id,kind};updateStatus();
+    eventTimer=setTimeout(()=>{notice=null;updateStatus();},ttl);
+  }
+  function removeNotice(){clearTimeout(eventTimer);notice=null;}
+  function arrows(){
+    const candidate=preview();
+    const s=run.current();
+    const dir=candidate?candidate.da:'R';
+    $('headA').dataset.way=dir;
+    $('headB').dataset.way=s.t?E.OPP[dir]:dir;
+    for(const b of all('[data-d]')){
+      b.classList.toggle('suggest',b.dataset.d===suggested()&&!hover);
+      b.classList.toggle('pressed',b.dataset.d===pressed);
+    }
+  }
+  function update(){
+    const s=run.current(), spec=charts[index];
+    const info=tr('chart')+' '+pad(index+1)+' / '+pad(charts.length);
+    $('chartno').textContent=info.toUpperCase();
+    $('chartname').textContent=spec.title[language];
+    $('water').setAttribute('aria-label',info);
+    board.setAttribute('aria-label',spec.title[language]+', '+chart.n+' × '+chart.n);
+    $('spoken').textContent=chartDescription();
+    // The text strip and the board share the same coordinates and colour/shape keys.
+    for(const [tag,at,goal] of [['a',s.a,chart.goalA],['b',s.b,chart.goalB]]){
+      $('name-'+tag).textContent=tag==='a'?say('青帆','Teal'):say('橙帆','Amber');
+      $('reading-'+tag).textContent=position(at)+(at===goal?' ✓':' → '+position(goal));
+    }
+    $('bestdot').textContent=stamp(E.rating(spec.par,best[index]));
+    $('steps').textContent=pad(run.steps());
+    document.querySelector('[data-t="steps"]').textContent=language&&run.steps()===1?'Move':tr('steps');
+    $('par').textContent=pad(spec.par);
+    $('tide').classList.toggle('mirror',s.t===1);
+    $('phase').textContent=tr('phase'+s.t);
+    $('tide-message').textContent=tr('tide'+s.t);
+    $('undo').disabled=run.steps()===0;
+    $('reset').disabled=run.steps()===0;
+    $('hint').disabled=run.won();
+    $('pad').hidden=run.won();
+    $('arrived').hidden=!run.won();
+    $('resume').textContent=tr(index===charts.length-1?'logbook':'advance');
+    arrows();updateStatus();animate();
+  }
+  function draw(now){
+    if(!canvasSize)return;
+    if(move){
+      const f=E.bound((now-move.at)/210,0,1);
+      move.progress=f*f*(3-2*f);
+      if(f===1)move=null;
+    }
+    if(impact){
+      impact.progress=E.bound((now-impact.at)/360,0,1);
+      if(impact.progress>=1)impact=null;
+    }
+    const finishPulse=winAt===null?null:Math.max(0,(now-winAt)/680);
+    pen.setTransform(1,0,0,1,0,0);pen.drawImage(diagram,0,0);
+    pen.save();
+    const z=canvasSize/Sea.span(chart);
+    pen.scale(z,z);
+    const f=preview();
+    Sea.live(pen,chart,canvasSize,{s:run.current(),sec:motion.matches?0:now*.001,move,impact,preview:f,hint:!hover&&!!suggested(),finishPulse});
+    pen.restore();
+  }
+  function refresh(now){
+    raf=0;
+    if(document.hidden||motion.matches||modal.open)return;
+    if(move||impact||now-last>48||winAt!==null&&now-winAt<750){last=now;draw(now);}
+    if(now<activeUntil)raf=requestAnimationFrame(refresh);
+  }
+  function animate(){
+    if(document.hidden)return;
+    const now=performance.now();activeUntil=now+10500;
+    if(motion.matches)move=impact=winAt=null;
+    draw(now);
+    if(!motion.matches&&!modal.open&&!raf)raf=requestAnimationFrame(refresh);
+  }
+  function resize(force=false){
+    const width=board.getBoundingClientRect().width;
+    const dim=Math.round(width*Math.min(window.devicePixelRatio||1,2.5));
+    if(!dim||(!force&&canvasSize===dim))return;
+    canvasSize=dim;board.width=board.height=diagram.width=diagram.height=dim;
+    const g=diagram.getContext('2d',{alpha:false}), k=dim/Sea.span(chart);
+    g.save();g.scale(k,k);Sea.background(g,chart,index+1,width>=414);g.restore();
+    animate();
+  }
+  function cancelTransients(){
+    clearTimeout(medalTimer);removeNotice();
+    hover=requested=drag=pressed=move=impact=winAt=null;
+  }
+  function loadChart(i){
+    if(!Number.isInteger(i)||i<0||i>=charts.length||i>lastOpen())return;
+    cancelTransients();index=i;chart=course[i];run=E.voyage(chart);
+    resize(true);update();
+  }
+  function sail(dir) {
+    if(!dir||modal.open||run.won())return;
+    const prev=run.current(), r=run.move(dir);
+    removeNotice();
+    hover=drag=pressed=null;impact=null;
+    if(r.reason){
+      impact={at:performance.now()};flash(r.reason,'warn');
+    }else{
+      requested=null;
+      move={prev,at:performance.now(),progress:0};
+      if(run.won()){
+        const previous=best[index];
+        best[index]=previous===null?run.steps():Math.min(previous,run.steps());
+        remember();
+        winAt=performance.now();
+        clearTimeout(medalTimer);
+        medalTimer=setTimeout(()=>{if(run.won()&&!modal.open)show('win');},motion.matches?40:570);
+      }else if(r.hold)flash('stay'+r.next.t);
+      else if(r.next.a===chart.goalA&&prev.a!==chart.goalA)flash('dockA');
+      else if(r.next.b===chart.goalB&&prev.b!==chart.goalB)flash('dockB');
+    }
+    update();
+  }
+  function undo(){
+    if(run.undo()){
+      cancelTransients();update();if(teach()<0)flash('restored','',1200);
+    }
+  }
+  function reset(){
+    cancelTransients();run.reset();update();
+    if(teach()<0)flash('reboot','',1200);
+  }
+  function hint(){
+    if(run.won())return;
+    removeNotice();hover=pressed=null;
+    requested=run.route();
+    if(!requested)flash('noRoute','warn');
+    update();
+  }
+  function advance(){
+    if(index+1>=charts.length)show('maps');
+    else loadChart(index+1);
+  }
+  function el(tag,cls,str){
+    const item=document.createElement(tag);
+    if(cls)item.className=cls;
+    if(str!==undefined)item.textContent=str;
+    return item;
+  }
+  function icon(id){
+    const ns='http://www.w3.org/2000/svg';
+    const v=document.createElementNS(ns,'svg'), u=document.createElementNS(ns,'use');
+    v.setAttribute('class','ico');v.setAttribute('aria-hidden','true');
+    u.setAttribute('href','#'+id+'-icon');v.append(u);return v;
+  }
+  function action(text,doIt,bg='secondary'){
+    const btn=el('button',bg,text);
+    btn.addEventListener('click',()=>{dismiss();if(doIt)doIt();});return btn;
+  }
+  function mapMenu(){
+    $('modal-eyebrow').textContent=say('已通航 '+total()+' / '+charts.length,'CLEARED '+total()+' / '+charts.length)+'   ·   ✦ '+stars()+'/'+charts.length*3;
+    $('modal-title').textContent=tr('archive');
+    const list=el('div','route-index');
+    charts.forEach((spec,i)=>{
+      const locked=i>lastOpen(), active=i===index, rating=E.rating(spec.par,best[i]);
+      const b=action('',active?null:()=>loadChart(i),'');
+      if(active)b.setAttribute('aria-current','true');
+      b.disabled=locked;
+      const label=el('span','num',pad(i+1));
+      label.append(locked?icon('lock'):el('span','marks',stamp(rating)));
+      const summary=locked?tr('locked'):best[i]!==null?say('最佳 '+best[i]+' 步','Best '+best[i]):active?tr('atSea'):tr('newChart');
+      b.append(label,el('span','zone',spec.title[language]),el('small','',summary));
+      list.append(b);
+    });
+    body.append(list);
+    body.append(el('p','smallprint',say('先通航，再挑战最短航步。达到最短得三星，多一至两步得两星，其他通航得一星。','Clear a chart to open the next. Match par for 3 stars, finish within 2 more moves for 2, or complete for 1.')));
+    if(!canSave)body.append(el('p','smallprint',tr('session')));
+  }
+  function guide(){
+    $('modal-eyebrow').textContent=say('掌舵须知','HOW TO SAIL');
+    $('modal-title').textContent=tr('guide');
+    const book=el('ul','rulebook');
+    const rules=[
+      ['ship','gold','青帆配圆标，橙帆配菱标。两船同时停在各自的灯塔才算过关。单船到港后仍会移动。','Teal sails to the circle and amber to the diamond. Both must be home at once. A docked boat can still move.'],
+      ['↑','mint','在海图上滑动，轻点青帆相邻的格子，或用方向盘、方向键和 WASD 发令。按住方向盘查看预演，移出按钮再松手可取消。','Swipe, tap a cell beside teal, press a helm arrow, or use WASD or the arrow keys. Hold a helm arrow to preview. Slide off before release to cancel.'],
+      ['⇉','mint','青帆总按舵令走一格。顺潮时两船同向；每个有效航步通常都会转潮。','Teal follows your order by one cell. Flow sends both boats the same way. Each valid move usually flips the tide.'],
+      ['⇄','lilac','镜潮时橙帆反向。出界、遇礁或遇关闭的门，只让受阻的船停下，另一艘仍可走。','In Mirror tide amber goes the opposite way. Edges, reefs and closed gates only stop the affected boat.'],
+      ['×','gold','同挤一格、迎面换位、两船都未动，这三种舵令都作废，不计步也不转潮。允许跟进另一船刚离开的格子。','Sharing a cell, swapping places, or both staying still cancels the move and preserves the tide. Following into a vacated cell is allowed.'],
+      ['⇋','lilac','第 5 张起出现潮门。双同向箭头是顺潮门，反向箭头是镜潮门。只有匹配的潮向能进。船已在门上时可停留或驶离。','Gates begin on chart 5. Parallel arrows admit in Flow, opposing arrows in Mirror. You may stay on or leave a gate after it closes.'],
+      ['anchor','gold','第 7 张起出现定潮浮标。任一船驶入就保留本次潮向；原地停在浮标上不会再次触发。','Anchors begin on chart 7. If either boat enters one, keep this tide for the next move. Staying on one does not trigger it again.'],
+      ['bulb','gold','提示从当前位置寻找最短航路，不扣星。Z 撤回，R 重航，H 提示，M 海图，Esc 关闭手册。','Hints find a shortest route from here and cost no stars. Z undoes, R resets, H hints, M opens charts and Esc closes panels.']
+    ];
+    for(const [symbol,color,zh,en] of rules){
+      const li=el('li'),badge=el('span','symbol '+color);
+      if(symbol.length>1)badge.append(icon(symbol));else badge.textContent=symbol;
+      badge.setAttribute('aria-hidden','true');
+      li.append(badge,el('span','',say(zh,en)));book.append(li);
+    }
+    const ok=el('div','dialog-actions');ok.append(action(tr('return'),null,'primary'));
+    body.append(book,ok);
+  }
+  function win(){
+    const n=run.steps(),par=pars[index],grade=E.rating(par,n);
+    $('modal-eyebrow').textContent=pad(index+1)+'   ·   '+charts[index].title[language];
+    const isLast=index===charts.length-1;
+    $('modal-title').textContent=tr(isLast?'complete':'arrival');
+    const starsBar=el('div','stars');
+    starsBar.setAttribute('role','img');
+    starsBar.setAttribute('aria-label',say(grade+' 星',grade+(grade===1?' star':' stars')));
+    for(let j=0;j<3;j++){
+      const symbol=icon('star');if(j>=grade)symbol.classList.add('dimmed');starsBar.append(symbol);
+    }
+    const report=el('div','report');
+    report.append(starsBar,el('div','detail',say(n+' 航步 · 最短 '+par+' 步',n+(n===1?' move':' moves')+' · Par '+par)));
+    body.append(report);
+    body.append(el('p','',isLast?say('十二座海湾的灯塔已全部点亮。共收集 '+stars()+' / 36 颗星。','All twelve bays are lit. You collected '+stars()+' / 36 stars.'):say('下一站，'+charts[index+1].title[0]+'。','Next stop, '+charts[index+1].title[1]+'.')));
+    body.append(el('p','smallprint',say('本图最佳 '+best[index]+' 步。','Chart best: '+best[index]+(best[index]===1?' move.':' moves.'))));
+    if(!canSave)body.append(el('p','smallprint',tr('session')));
+    const pair=el('div','dialog-actions');
+    pair.append(action(tr('replay'),reset),action(tr(isLast?'logbook':'advance'),advance,'primary'));
+    body.append(pair);
+  }
+  function show(type){
+    if(modal.open)return;
+    clearTimeout(medalTimer);
+    modalType=type;returnFocus=document.activeElement;
+    hover=pressed=drag=null;arrows();
+    move=impact=null;
+    draw(performance.now());
+    body.replaceChildren();
+    if(type==='guide')guide();
+    else if(type==='maps')mapMenu();
+    else win();
+    modal.showModal();modal.scrollTop=0;
+    if(type==='win')body.querySelector('.primary').focus({preventScroll:true});
+    else if(type==='maps')body.querySelector('[aria-current]')?.focus({preventScroll:true});
+    else $('close').focus({preventScroll:true});
+  }
+  function dismiss(){
+    if(!modal.open)return;
+    modalType=null;
+    modal.close();
+    if(returnFocus?.isConnected&&returnFocus!==document.body&&!returnFocus.disabled) returnFocus.focus({preventScroll:true});
+    animate();
+  }
+  modal.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+  modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});
+  $('maps').addEventListener('click',()=>show('maps'));
+  $('guide').addEventListener('click',()=>show('guide'));
+  $('close').addEventListener('click',dismiss);
+  $('lang').addEventListener('click',()=>{
+    language=1-language;setLabels();remember();update();
+  });
+  $('undo').addEventListener('click',undo);
+  $('reset').addEventListener('click',reset);
+  $('hint').addEventListener('click',hint);
+  $('resume').addEventListener('click',advance);
+  function clearHover(){
+    if(!drag&&!hover&&!pressed)return;
+    hover=drag=pressed=null;arrows();animate();
+  }
+  for(const b of all('[data-d]')){
+    const d=b.dataset.d;
+    b.addEventListener('pointerenter',e=>{
+      if(e.pointerType!=='mouse'||drag||modal.open||run.won())return;
+      hover=d;arrows();animate();
+    });
+    b.addEventListener('pointerleave',e=>{
+      if(!e.buttons&&hover===d&&!pressed&&!drag)clearHover();
+    });
+    b.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0||drag||modal.open||run.won())return;
+      b.setPointerCapture(e.pointerId);
+      drag={kind:'key',id:e.pointerId};hover=pressed=d;
+      arrows();animate();
+    });
+    const inside=e=>{
+      const r=b.getBoundingClientRect();
+      return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    };
+    b.addEventListener('pointermove',e=>{
+      if(drag?.kind!=='key'||drag.id!==e.pointerId)return;
+      const next=inside(e)?d:null;
+      if(next!==hover){hover=pressed=next;arrows();animate();}
+    });
+    b.addEventListener('pointerup',e=>{
+      if(drag?.kind!=='key'||drag.id!==e.pointerId)return;
+      const accept=inside(e);clearHover();
+      if(accept)sail(d);
+    });
+    b.addEventListener('pointercancel',clearHover);
+    b.addEventListener('lostpointercapture',e=>{if(drag?.kind==='key'&&drag.id===e.pointerId)clearHover();});
+    b.addEventListener('click',e=>{if(e.detail===0)sail(d);});
+  }
+  function point(e){
+    const r=board.getBoundingClientRect();
+    return Sea.world(chart,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+  }
+  function fromDrag(pos){
+    const dx=pos[0]-drag.start[0],dy=pos[1]-drag.start[1];
+    const d=E.gesture(dx,dy);
+    if(d)return d;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<.19&&E.nearCell(chart,run.current(),...pos)===drag.tap)return drag.tap;
+    return null;
+  }
+  board.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||drag||modal.open||run.won())return;
+    const start=point(e);
+    board.setPointerCapture(e.pointerId);
+    const tap=E.nearCell(chart,run.current(),...start);
+    drag={kind:'map',id:e.pointerId,start,tap};
+    hover=tap;arrows();animate();
+  });
+  board.addEventListener('pointermove',e=>{
+    if(drag?.kind!=='map'||drag.id!==e.pointerId)return;
+    const dir=fromDrag(point(e));
+    if(dir!==hover){hover=dir;arrows();animate();}
+  });
+  board.addEventListener('pointerup',e=>{
+    if(drag?.kind!=='map'||drag.id!==e.pointerId)return;
+    const d=fromDrag(point(e));clearHover();if(d)sail(d);
+  });
+  board.addEventListener('pointercancel',clearHover);
+  board.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)clearHover();});
+  window.addEventListener('blur',clearHover);
+  window.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+    const k=e.key.toLowerCase();
+    if(modal.open){
+      if(modalType==='win'&&!e.repeat&&(k==='z'||k==='r')){
+        e.preventDefault();dismiss();if(k==='z')undo();else reset();
+      }
+      return;
+    }
+    const dir=E.keyDirection(k);
+    if(dir){
+      e.preventDefault();if(!e.repeat)sail(dir);
+      return;
+    }
+    if(e.repeat)return;
+    if(k==='z')undo();
+    else if(k==='r')reset();
+    else if(k==='h')hint();
+    else if(k==='m')show('maps');
+    else if(k==='?'||k==='？'||(k==='/'&&e.shiftKey))show('guide');
+    else if(k==='enter'&&run.won()&&e.target.tagName!=='BUTTON')advance();
+    else return;
+    e.preventDefault();
+  });
+  window.addEventListener('resize',()=>resize());
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)clearHover();else animate();
+  });
+  if(motion.addEventListener)motion.addEventListener('change',animate);
+  setLabels();loadChart(lastOpen());
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>resize()).observe(board);
+}());
+
+</script>
+</body>
+</html>

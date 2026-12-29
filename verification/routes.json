@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "path": "RUR",
+    "ways": 1,
+    "states": 741,
+    "edges": 2964,
+    "noExit": 0
+  },
+  {
+    "id": 2,
+    "path": "UULU",
+    "ways": 1,
+    "states": 726,
+    "edges": 2904,
+    "noExit": 0
+  },
+  {
+    "id": 3,
+    "path": "DRRUR",
+    "ways": 1,
+    "states": 666,
+    "edges": 2664,
+    "noExit": 0
+  },
+  {
+    "id": 4,
+    "path": "UULURUD",
+    "ways": 1,
+    "states": 582,
+    "edges": 2328,
+    "noExit": 0
+  },
+  {
+    "id": 5,
+    "path": "ULULULU",
+    "ways": 1,
+    "states": 610,
+    "edges": 2440,
+    "noExit": 0
+  },
+  {
+    "id": 6,
+    "path": "RRDRDRDUD",
+    "ways": 1,
+    "states": 1194,
+    "edges": 4776,
+    "noExit": 0
+  },
+  {
+    "id": 7,
+    "path": "LDULLUL",
+    "ways": 1,
+    "states": 591,
+    "edges": 2364,
+    "noExit": 0
+  },
+  {
+    "id": 8,
+    "path": "LULURURURRD",
+    "ways": 1,
+    "states": 1156,
+    "edges": 4624,
+    "noExit": 0
+  },
+  {
+    "id": 9,
+    "path": "RDRRDLRDRDUD",
+    "ways": 1,
+    "states": 1126,
+    "edges": 4504,
+    "noExit": 0
+  },
+  {
+    "id": 10,
+    "path": "RLDRDDULUDLLDLD",
+    "ways": 2,
+    "states": 1034,
+    "edges": 4136,
+    "noExit": 0
+  },
+  {
+    "id": 11,
+    "path": "LLDDDULULLLDRDDLR",
+    "ways": 2,
+    "states": 1850,
+    "edges": 7400,
+    "noExit": 0
+  },
+  {
+    "id": 12,
+    "path": "LRLDDUDUDLURLDUDULDRLDUD",
+    "ways": 4,
+    "states": 1778,
+    "edges": 7112,
+    "noExit": 0
+  }
+]

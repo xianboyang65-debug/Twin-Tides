@@ -1,0 +1,16 @@
+ENGINE chrome 159.0.8154.113 · headless · fresh contexts
+ERR chrome 320 568 zh zh {"bad":[["#hint",213,305,529,571],["#undo",15,107,529,571],["#reset",114,206,529,571]],"overlap":false,"docWidth":320,"width":320,"height":568,"board":230,"last":571,"dpr":1}
+ERR chrome 320 568 en en {"bad":[["#hint",213,305,529,571],["#undo",15,107,529,571],["#reset",114,206,529,571]],"overlap":false,"docWidth":320,"width":320,"height":568,"board":230,"last":571,"dpr":1}
+sweep chrome total 74 issues 2
+PASS chrome · 1 offline contexts · 0 external page requests · 0 page errors
+ENGINE webkit 27.2 · headless · fresh contexts
+ERR webkit 320 568 zh zh {"bad":[["#hint",213,305,529,571],["#undo",15,107,529,571],["#reset",114,206,529,571]],"overlap":false,"docWidth":320,"width":320,"height":568,"board":230,"last":571,"dpr":1}
+ERR webkit 320 568 en en {"bad":[["#hint",213,305,529,571],["#undo",15,107,529,571],["#reset",114,206,529,571]],"overlap":false,"docWidth":320,"width":320,"height":568,"board":230,"last":571,"dpr":1}
+sweep webkit total 74 issues 2
+PASS webkit · 1 offline contexts · 0 external page requests · 0 page errors
+ENGINE firefox 162.0.1 · headless · fresh contexts
+ERR firefox 320 568 zh zh {"bad":[["#hint",213,305,529,571],["#undo",15,107,529,571],["#reset",114,206,529,571]],"overlap":false,"docWidth":320,"width":320,"height":568,"board":230,"last":571,"dpr":1}
+ERR firefox 320 568 en en {"bad":[["#hint",213,305,529,571],["#undo",15,107,529,571],["#reset",114,206,529,571]],"overlap":false,"docWidth":320,"width":320,"height":568,"board":230,"last":571,"dpr":1}
+sweep firefox total 74 issues 2
+PASS firefox · 1 offline contexts · 0 external page requests · 0 page errors
+NOTE Firefox · OS-managed Downloads directory retained in disposable test home.

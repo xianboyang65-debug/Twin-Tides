@@ -1,0 +1,99 @@
+Twin Tides · Node v24.24.0 · darwin arm64
+=== Problem, isolated starter, reference, previous build ===
+PASS brief · R1–R12 with explicit pass conditions · T1–T12 cover all twelve
+PASS starter · self-contained index.html + charts.js + core.js + scaffold.js
+PASS reference · self-contained index.html + game.css + charts.js + core.js + sea.js + helm.js
+PASS shared chart set · 12 inputs, no solution keys, SHA-256 86ecfd72f89bc29fff56c26df2fa5c7c76eceb70728c851f04874d7805d4c594
+PASS negative control · starter exit 1 · INCOMPLETE Flow permits following into a vacated cell, never into a stationary boat | TODO · sail
+PASS reference exit 0 · RESULT  23 groups passed · 12054 reachable states · 48216 official and 31032 generated state/command checks
+PASS baseline · 77772 bytes · matching charts · SHA-256 fe379912502239c5875eb798e072e9074ad701fdc3a1901abf5ff344c9a2bfdb
+PASS rebuild · 79744 bytes · SHA-256 ff7086ea1e6a0295299f02676a005cea093b7b4cccab401cc3b2b3f8d42dae7b
+=== Independent rules ===
+PASS 01  12 canonical bilingual charts and required rule functions
+PASS 02  invalid charts and unknown commands fail visibly
+PASS 03  Flow permits following into a vacated cell, never into a stationary boat
+PASS 04  Mirror clashes and cancelled anchor entries cost nothing
+PASS 05  gates check the original tide and allow a boat to wait on or leave a closed gate
+PASS 06  one or two anchor entries hold the tide once, staying on one does not
+PASS 07  only simultaneous matching docks win; a won position is stable and undoable
+        741 states · 2964 commands · par 3 · 1 optimal route(s) · no trapped states
+PASS 08  chart 01 · First Light · independent full graph, shortest path, undo and replay
+        726 states · 2904 commands · par 4 · 1 optimal route(s) · no trapped states
+PASS 09  chart 02 · Reef Point · independent full graph, shortest path, undo and replay
+        666 states · 2664 commands · par 5 · 1 optimal route(s) · no trapped states
+PASS 10  chart 03 · Headwind · independent full graph, shortest path, undo and replay
+        582 states · 2328 commands · par 7 · 1 optimal route(s) · no trapped states
+PASS 11  chart 04 · Echo Isle · independent full graph, shortest path, undo and replay
+        610 states · 2440 commands · par 7 · 1 optimal route(s) · no trapped states
+PASS 12  chart 05 · Day Gate · independent full graph, shortest path, undo and replay
+        1194 states · 4776 commands · par 9 · 1 optimal route(s) · no trapped states
+PASS 13  chart 06 · Moon Strait · independent full graph, shortest path, undo and replay
+        591 states · 2364 commands · par 7 · 1 optimal route(s) · no trapped states
+PASS 14  chart 07 · Stillwater · independent full graph, shortest path, undo and replay
+        1156 states · 4624 commands · par 11 · 1 optimal route(s) · no trapped states
+PASS 15  chart 08 · Crossing · independent full graph, shortest path, undo and replay
+        1126 states · 4504 commands · par 12 · 1 optimal route(s) · no trapped states
+PASS 16  chart 09 · Silver Run · independent full graph, shortest path, undo and replay
+        1034 states · 4136 commands · par 15 · 2 optimal route(s) · no trapped states
+PASS 17  chart 10 · Broken Coast · independent full graph, shortest path, undo and replay
+        1850 states · 7400 commands · par 17 · 2 optimal route(s) · no trapped states
+PASS 18  chart 11 · Three Gates · independent full graph, shortest path, undo and replay
+        1778 states · 7112 commands · par 24 · 4 optimal route(s) · no trapped states
+PASS 19  chart 12 · Last Lanterns · independent full graph, shortest path, undo and replay
+PASS 20  generated synthetic layouts and mirror variants disallow a fixed answer table
+PASS 21  keyboard, tap and swipe agree in chart coordinates
+PASS 22  stars and saved progress resist invalid values, gaps and bad JSON
+PASS 23  exhaustive counters cover every rule family
+RESULT  23 groups passed · 12054 reachable states · 48216 official and 31032 generated state/command checks
+Official transition breakdown (anchor is a subset of moved): {"moved":38353,"blocked":8351,"clash":834,"swap":582,"won":96,"anchor":2338}
+=== Feature dependence ===
+id  par   no solo  no Flow gate  no Mirror gate  no anchor
+ 1    3         3             3               3          3
+ 2    4      none             4               4          4
+ 3    5      none             5               5          5
+ 4    7      none             7               7          7
+ 5    7      none            11               7          7
+ 6    9      none            11              11          9
+ 7    7      none             7               7          9
+ 8   11      none          none              11       none
+ 9   12      none          none              13       none
+10   15      none          none              17       none
+11   17      none            18            none       none
+12   24      none          none            none       none
+PASS the mechanics introduced in charts 2 to 12 are required on all shortest routes as specified.
+=== Exact hints at every reachable state ===
+01 · 741 states, max remaining 11
+02 · 726 states, max remaining 14
+03 · 666 states, max remaining 9
+04 · 582 states, max remaining 13
+05 · 610 states, max remaining 11
+06 · 1194 states, max remaining 12
+07 · 591 states, max remaining 11
+08 · 1156 states, max remaining 21
+09 · 1126 states, max remaining 13
+10 · 1034 states, max remaining 15
+11 · 1850 states, max remaining 22
+12 · 1778 states, max remaining 35
+PASS exact hints from all reachable positions · {"states":12054,"wins":24,"steps":118363,"longest":35}
+=== Presentation contract ===
+PASS assets · source matches offline edition, same charts, local resources, known element references
+PASS canvas protocol · 12 charts, 629 dynamic frames, 757864 calls checked, balanced save/restore
+SCOPE checks drawing arguments and sizing math. Use PLAYTEST.md for browser rendering, input and accessibility.
+=== Controller doubles ===
+PASS keyboard and labels · one-move singular, repeat suppression, undo, hint, reset, chart lock, modal input blocking
+PASS pointer protocol · release outside cancels, no duplicate click, one swipe and one adjacent-cell tap dock both ships, post-win undo
+PASS state matrix · 133 points across positions, tide, counters and buttons
+PASS 12-controller replay · all keyboard routes, automatic unlock, 36/36 stars, English restore and replay of chart 1
+PASS storage denial · a complete passage still plays without persistent storage
+SCOPE Node doubles exercise bindings only. They do not replace browser or device play.
+=== Archived browser trace ===
+Observed release · 79744 bytes · SHA-256 ff7086ea1e6a0295299f02676a005cea093b7b4cccab401cc3b2b3f8d42dae7b
+PASS stored chrome 159.0.8154.113 · Twin-Tides.html · mouse · 133 UI states, 121 moves, 36 stars · min pigment count 19
+PASS stored chrome 159.0.8154.113 · reference/index.html · WASD · 133 UI states, 121 moves, 36 stars · min pigment count 19
+PASS stored webkit 27.2 · Twin-Tides.html · mouse · 133 UI states, 121 moves, 36 stars · min pigment count 18
+PASS stored webkit 27.2 · reference/index.html · arrow keys · 133 UI states, 121 moves, 36 stars · min pigment count 18
+PASS stored firefox 162.0.1 · Twin-Tides.html · mouse · 133 UI states, 121 moves, 36 stars · min pigment count 19
+PASS stored firefox 162.0.1 · reference/index.html · WASD · 133 UI states, 121 moves, 36 stars · min pigment count 19
+PASS stored traces · 798 states · 726 moves · 1596 cell probes · 4 distinct shortest routes on final chart
+SCOPE archived browser evidence only. Use live.cjs to repeat the interactions.
+COMPLETE · all offline checks passed

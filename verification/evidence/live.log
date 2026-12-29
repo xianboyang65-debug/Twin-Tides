@@ -1,0 +1,182 @@
+Twin Tides browser checks · darwin arm64 · Node v24.24.0 · playwright-core 1.66.1
+Offline file entry SHA-256 ff7086ea1e6a0295299f02676a005cea093b7b4cccab401cc3b2b3f8d42dae7b
+All chart actions use UI controls. The two R10 storage fault cases run separately.
+ENGINE chrome 159.0.8154.113 · headless · fresh contexts
+PASS starter · file: · 12 selectable, distinct rendered charts · 4 widths · move and shortest still TODO
+PASS T1 DWD · C2C4M C1C5F D1D5M · 3 stars · win lock, undo and reset retain best
+PASS T2 WSAZ · clash and both blocked ignored · one undo returns B2B4F
+PASS T3 WWSSWS · follows into vacated cell · swap rejected at B2B3M, 5 moves
+PASS T7 WHZHDR · shortest remaining 4 then 3 · no hint charge · exact reset
+PASS T4 WWAW · one boat stopped at each shore · 4 moves to A1C3F
+PASS R6 · chart 4 single docking is reversible and cannot finish a chart
+PASS T5 chart 5 WA and chart 6 DDSD · enter on matching tide, leave after closure
+PASS T6 chart 7 ASWA · C3D1F C3D2M C2D3F B2C3F · only fresh entries hold
+PASS T8 · 6/5/3/6 moves = 1/2/3/1 stars · best 3 · 10 locked · 3/36 after reload · English 1 star
+PASS T9 · EN/ZH, repeated key held, 1 move / 2 moves, log and guide block steering
+PASS T10 · mouse press/drag out/release 0 · click 1 · swipe up 2 · adjacent tap 3 · preview matches arrival
+PASS pointer boundaries · nonadjacent, short and diagonal drags ignored · Enter and Space activate once
+PASS R10 injected denied storage · fresh chart 1 to chart 2 win in one session
+PASS R10 injected corrupt storage · fresh chart 1 to chart 2 win in one session
+PASS T11 ZH 1280x720 dpr=2 board=591 lowest=675 panels=fit/scroll · no horizontal overflow
+PASS T11 ZH 390x844 dpr=2 board=360 lowest=790 panels=fit/scroll · no horizontal overflow
+PASS T11 ZH 680x375 dpr=2 board=281 lowest=359 panels=scroll/scroll · no horizontal overflow
+PASS T11 ZH 320x640 dpr=2 board=290 lowest=633 panels=scroll/scroll · no horizontal overflow
+PASS T11 EN 1280x720 dpr=2 board=591 lowest=675 panels=fit/scroll · no horizontal overflow
+PASS T11 EN 390x844 dpr=2 board=360 lowest=790 panels=fit/scroll · no horizontal overflow
+PASS T11 EN 680x375 dpr=2 board=281 lowest=359 panels=scroll/scroll · no horizontal overflow
+PASS T11 EN 320x640 dpr=2 board=290 lowest=633 panels=scroll/scroll · no horizontal overflow
+PASS motion enabled · prompt undo cancels pending win · replay wins · portrait/landscape retained state
+PASS touch emulation · 3 trusted touch pointer pairs · two helm taps, one adjacent cell · 3 moves
+PASS responsive · 39 sizes × ZH and EN · 78 start screens · geometry and hit tests
+T12 Twin-Tides.html
+  01 1280x720 DWD 4/4 D1D5M 3★
+  02 1280x720 WWAW 5/5 A1C3F 3★
+  03 1280x720 SDDWD 6/6 D2B3F 3★
+  04 1280x720 WWAWDWS 8/8 E1A5M 3★
+  05 1280x720 WAWAWAW 8/8 B1E1M 3★
+  06 1280x720 DDSDSDSWS 10/10 E5D2F 3★
+  07 1280x720 ASWAAWA 8/8 A1A4M 3★
+  08 390x844 AWAWDWDWDDS 12/12 F1A6M 3★
+  09 390x844 DSDDSADSDSWS 13/13 F5E2F 3★
+  10 390x844 DASDSSWAWSAASAS 16/16 A5A1F 3★
+  11 680x375 AASSSWAWAAASDSSAD 18/18 B7A3F 3★
+  12 320x640 ADASSWSWSAWDASWSWASDASWS 25/25 A6A2F 3★
+PASS finale · all four shortest routes via keyboard: ADASSWSWSAWDASWSWASDASWS ADASSWSWSAWDASWSWAASASWS ASADSWSWSAWDASWSWASDASWS ASADSWSWSAWDASWSWAASASWS
+PASS bitmap · 133 states × 2 predicted cells · white and coloured sails · smallest sample 19 pixels
+PASS T12 Twin-Tides.html · mouse · 121 moves · 133/133 UI states · 36/36 stars · 12/12 after reload
+T12 reference/index.html
+  01 1280x720 DWD 4/4 D1D5M 3★
+  02 1280x720 WWAW 5/5 A1C3F 3★
+  03 1280x720 SDDWD 6/6 D2B3F 3★
+  04 1280x720 WWAWDWS 8/8 E1A5M 3★
+  05 1280x720 WAWAWAW 8/8 B1E1M 3★
+  06 1280x720 DDSDSDSWS 10/10 E5D2F 3★
+  07 1280x720 ASWAAWA 8/8 A1A4M 3★
+  08 390x844 AWAWDWDWDDS 12/12 F1A6M 3★
+  09 390x844 DSDDSADSDSWS 13/13 F5E2F 3★
+  10 390x844 DASDSSWAWSAASAS 16/16 A5A1F 3★
+  11 680x375 AASSSWAWAAASDSSAD 18/18 B7A3F 3★
+  12 320x640 ADASSWSWSAWDASWSWASDASWS 25/25 A6A2F 3★
+PASS bitmap · 133 states × 2 predicted cells · white and coloured sails · smallest sample 19 pixels
+PASS T12 reference/index.html · WASD · 121 moves · 133/133 UI states · 36/36 stars · 12/12 after reload
+PASS chrome · 12 offline contexts · 0 external page requests · 0 page errors
+ENGINE webkit 27.2 · headless · fresh contexts
+PASS starter · file: · 12 selectable, distinct rendered charts · 4 widths · move and shortest still TODO
+PASS T1 DWD · C2C4M C1C5F D1D5M · 3 stars · win lock, undo and reset retain best
+PASS T2 WSAZ · clash and both blocked ignored · one undo returns B2B4F
+PASS T3 WWSSWS · follows into vacated cell · swap rejected at B2B3M, 5 moves
+PASS T7 WHZHDR · shortest remaining 4 then 3 · no hint charge · exact reset
+PASS T4 WWAW · one boat stopped at each shore · 4 moves to A1C3F
+PASS R6 · chart 4 single docking is reversible and cannot finish a chart
+PASS T5 chart 5 WA and chart 6 DDSD · enter on matching tide, leave after closure
+PASS T6 chart 7 ASWA · C3D1F C3D2M C2D3F B2C3F · only fresh entries hold
+PASS T8 · 6/5/3/6 moves = 1/2/3/1 stars · best 3 · 10 locked · 3/36 after reload · English 1 star
+PASS T9 · EN/ZH, repeated key held, 1 move / 2 moves, log and guide block steering
+PASS T10 · mouse press/drag out/release 0 · click 1 · swipe up 2 · adjacent tap 3 · preview matches arrival
+PASS pointer boundaries · nonadjacent, short and diagonal drags ignored · Enter and Space activate once
+PASS R10 injected denied storage · fresh chart 1 to chart 2 win in one session
+PASS R10 injected corrupt storage · fresh chart 1 to chart 2 win in one session
+PASS T11 ZH 1280x720 dpr=2 board=591 lowest=675 panels=fit/scroll · no horizontal overflow
+PASS T11 ZH 390x844 dpr=2 board=360 lowest=790 panels=fit/scroll · no horizontal overflow
+PASS T11 ZH 680x375 dpr=2 board=281 lowest=359 panels=scroll/scroll · no horizontal overflow
+PASS T11 ZH 320x640 dpr=2 board=290 lowest=633 panels=scroll/scroll · no horizontal overflow
+PASS T11 EN 1280x720 dpr=2 board=591 lowest=675 panels=fit/scroll · no horizontal overflow
+PASS T11 EN 390x844 dpr=2 board=360 lowest=790 panels=fit/scroll · no horizontal overflow
+PASS T11 EN 680x375 dpr=2 board=281 lowest=359 panels=scroll/scroll · no horizontal overflow
+PASS T11 EN 320x640 dpr=2 board=290 lowest=633 panels=scroll/scroll · no horizontal overflow
+PASS motion enabled · prompt undo cancels pending win · replay wins · portrait/landscape retained state
+PASS touch emulation · 3 trusted touch pointer pairs · two helm taps, one adjacent cell · 3 moves
+PASS responsive · 39 sizes × ZH and EN · 78 start screens · geometry and hit tests
+T12 Twin-Tides.html
+  01 1280x720 DWD 4/4 D1D5M 3★
+  02 1280x720 WWAW 5/5 A1C3F 3★
+  03 1280x720 SDDWD 6/6 D2B3F 3★
+  04 1280x720 WWAWDWS 8/8 E1A5M 3★
+  05 1280x720 WAWAWAW 8/8 B1E1M 3★
+  06 1280x720 DDSDSDSWS 10/10 E5D2F 3★
+  07 1280x720 ASWAAWA 8/8 A1A4M 3★
+  08 390x844 AWAWDWDWDDS 12/12 F1A6M 3★
+  09 390x844 DSDDSADSDSWS 13/13 F5E2F 3★
+  10 390x844 DASDSSWAWSAASAS 16/16 A5A1F 3★
+  11 680x375 AASSSWAWAAASDSSAD 18/18 B7A3F 3★
+  12 320x640 ADASSWSWSAWDASWSWASDASWS 25/25 A6A2F 3★
+PASS finale · all four shortest routes via keyboard: ADASSWSWSAWDASWSWASDASWS ADASSWSWSAWDASWSWAASASWS ASADSWSWSAWDASWSWASDASWS ASADSWSWSAWDASWSWAASASWS
+PASS bitmap · 133 states × 2 predicted cells · white and coloured sails · smallest sample 18 pixels
+PASS T12 Twin-Tides.html · mouse · 121 moves · 133/133 UI states · 36/36 stars · 12/12 after reload
+T12 reference/index.html
+  01 1280x720 DWD 4/4 D1D5M 3★
+  02 1280x720 WWAW 5/5 A1C3F 3★
+  03 1280x720 SDDWD 6/6 D2B3F 3★
+  04 1280x720 WWAWDWS 8/8 E1A5M 3★
+  05 1280x720 WAWAWAW 8/8 B1E1M 3★
+  06 1280x720 DDSDSDSWS 10/10 E5D2F 3★
+  07 1280x720 ASWAAWA 8/8 A1A4M 3★
+  08 390x844 AWAWDWDWDDS 12/12 F1A6M 3★
+  09 390x844 DSDDSADSDSWS 13/13 F5E2F 3★
+  10 390x844 DASDSSWAWSAASAS 16/16 A5A1F 3★
+  11 680x375 AASSSWAWAAASDSSAD 18/18 B7A3F 3★
+  12 320x640 ADASSWSWSAWDASWSWASDASWS 25/25 A6A2F 3★
+PASS bitmap · 133 states × 2 predicted cells · white and coloured sails · smallest sample 18 pixels
+PASS T12 reference/index.html · arrow keys · 121 moves · 133/133 UI states · 36/36 stars · 12/12 after reload
+PASS webkit · 12 offline contexts · 0 external page requests · 0 page errors
+ENGINE firefox 162.0.1 · headless · fresh contexts
+PASS starter · file: · 12 selectable, distinct rendered charts · 4 widths · move and shortest still TODO
+PASS T1 DWD · C2C4M C1C5F D1D5M · 3 stars · win lock, undo and reset retain best
+PASS T2 WSAZ · clash and both blocked ignored · one undo returns B2B4F
+PASS T3 WWSSWS · follows into vacated cell · swap rejected at B2B3M, 5 moves
+PASS T7 WHZHDR · shortest remaining 4 then 3 · no hint charge · exact reset
+PASS T4 WWAW · one boat stopped at each shore · 4 moves to A1C3F
+PASS R6 · chart 4 single docking is reversible and cannot finish a chart
+PASS T5 chart 5 WA and chart 6 DDSD · enter on matching tide, leave after closure
+PASS T6 chart 7 ASWA · C3D1F C3D2M C2D3F B2C3F · only fresh entries hold
+PASS T8 · 6/5/3/6 moves = 1/2/3/1 stars · best 3 · 10 locked · 3/36 after reload · English 1 star
+PASS T9 · EN/ZH, repeated key held, 1 move / 2 moves, log and guide block steering
+PASS T10 · mouse press/drag out/release 0 · click 1 · swipe up 2 · adjacent tap 3 · preview matches arrival
+PASS pointer boundaries · nonadjacent, short and diagonal drags ignored · Enter and Space activate once
+PASS R10 injected denied storage · fresh chart 1 to chart 2 win in one session
+PASS R10 injected corrupt storage · fresh chart 1 to chart 2 win in one session
+PASS T11 ZH 1280x720 dpr=2 board=591 lowest=675 panels=fit/scroll · no horizontal overflow
+PASS T11 ZH 390x844 dpr=2 board=360 lowest=790 panels=fit/scroll · no horizontal overflow
+PASS T11 ZH 680x375 dpr=2 board=281 lowest=359 panels=scroll/scroll · no horizontal overflow
+PASS T11 ZH 320x640 dpr=2 board=290 lowest=633 panels=scroll/scroll · no horizontal overflow
+PASS T11 EN 1280x720 dpr=2 board=591 lowest=675 panels=fit/scroll · no horizontal overflow
+PASS T11 EN 390x844 dpr=2 board=360 lowest=790 panels=fit/scroll · no horizontal overflow
+PASS T11 EN 680x375 dpr=2 board=281 lowest=359 panels=scroll/scroll · no horizontal overflow
+PASS T11 EN 320x640 dpr=2 board=290 lowest=633 panels=scroll/scroll · no horizontal overflow
+PASS motion enabled · prompt undo cancels pending win · replay wins · portrait/landscape retained state
+PASS touch emulation · 3 trusted touch pointer pairs · two helm taps, one adjacent cell · 3 moves
+PASS responsive · 39 sizes × ZH and EN · 78 start screens · geometry and hit tests
+T12 Twin-Tides.html
+  01 1280x720 DWD 4/4 D1D5M 3★
+  02 1280x720 WWAW 5/5 A1C3F 3★
+  03 1280x720 SDDWD 6/6 D2B3F 3★
+  04 1280x720 WWAWDWS 8/8 E1A5M 3★
+  05 1280x720 WAWAWAW 8/8 B1E1M 3★
+  06 1280x720 DDSDSDSWS 10/10 E5D2F 3★
+  07 1280x720 ASWAAWA 8/8 A1A4M 3★
+  08 390x844 AWAWDWDWDDS 12/12 F1A6M 3★
+  09 390x844 DSDDSADSDSWS 13/13 F5E2F 3★
+  10 390x844 DASDSSWAWSAASAS 16/16 A5A1F 3★
+  11 680x375 AASSSWAWAAASDSSAD 18/18 B7A3F 3★
+  12 320x640 ADASSWSWSAWDASWSWASDASWS 25/25 A6A2F 3★
+PASS finale · all four shortest routes via keyboard: ADASSWSWSAWDASWSWASDASWS ADASSWSWSAWDASWSWAASASWS ASADSWSWSAWDASWSWASDASWS ASADSWSWSAWDASWSWAASASWS
+PASS bitmap · 133 states × 2 predicted cells · white and coloured sails · smallest sample 19 pixels
+PASS T12 Twin-Tides.html · mouse · 121 moves · 133/133 UI states · 36/36 stars · 12/12 after reload
+T12 reference/index.html
+  01 1280x720 DWD 4/4 D1D5M 3★
+  02 1280x720 WWAW 5/5 A1C3F 3★
+  03 1280x720 SDDWD 6/6 D2B3F 3★
+  04 1280x720 WWAWDWS 8/8 E1A5M 3★
+  05 1280x720 WAWAWAW 8/8 B1E1M 3★
+  06 1280x720 DDSDSDSWS 10/10 E5D2F 3★
+  07 1280x720 ASWAAWA 8/8 A1A4M 3★
+  08 390x844 AWAWDWDWDDS 12/12 F1A6M 3★
+  09 390x844 DSDDSADSDSWS 13/13 F5E2F 3★
+  10 390x844 DASDSSWAWSAASAS 16/16 A5A1F 3★
+  11 680x375 AASSSWAWAAASDSSAD 18/18 B7A3F 3★
+  12 320x640 ADASSWSWSAWDASWSWASDASWS 25/25 A6A2F 3★
+PASS bitmap · 133 states × 2 predicted cells · white and coloured sails · smallest sample 19 pixels
+PASS T12 reference/index.html · WASD · 121 moves · 133/133 UI states · 36/36 stars · 12/12 after reload
+PASS firefox · 12 offline contexts · 0 external page requests · 0 page errors
+NOTE Firefox · OS-managed folders retained in a disposable temporary home.
+COMPLETE · 3 engines · 6 full runs · 798 checked UI states · 234 responsive cases

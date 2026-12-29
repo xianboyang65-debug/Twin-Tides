@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双汐航标 · 起始工程</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:clamp(12px,3vw,32px);font:16px/1.5 system-ui,sans-serif;color:#fff3cf;background:#071e2d}
+    main{max-width:520px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+    h1{font-size:24px;margin:4px 0}small{font-size:12px;letter-spacing:.16em;color:#73e8d9}
+    p{font-size:14px;color:#b3c9cd;margin:0}header p{margin-top:6px}
+    canvas{width:100%;height:auto;display:block;aspect-ratio:1;outline:1px solid #427184}
+    select,button{min-width:0;padding:9px;background:#123d50;border:1px solid #598798;color:#effeff;border-radius:6px;min-height:44px;font:inherit;cursor:pointer}
+    label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+    button:hover,select:hover{border-color:#73e8d9}
+    :focus-visible{outline:2px solid #ffc992;outline-offset:2px}
+    nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+    button{grid-column:span 4}button[data-dir]{grid-column:span 3;font-size:20px;padding:6px}
+    #status{padding:12px;min-height:46px;color:#ffc992;background:#102f3e;border-left:2px solid currentColor}
+    @media(min-width:800px){
+      body{min-height:100vh;display:grid;align-items:center}
+      main{width:100%;max-width:1000px;grid-template-columns:minmax(0,1fr) minmax(320px,38%);column-gap:clamp(24px,4vw,56px);row-gap:20px;align-content:center}
+      canvas{grid-area:1/1/6/2;align-self:center;justify-self:center;max-width:max(360px,100vh - 78px)}
+      header{align-self:end}#status{align-self:start}
+      main{grid-template-rows:1fr auto auto auto 1fr}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>双汐航标 · 起始工程</small>
+      <h1>海图工作台</h1>
+      <p>切换海图，检查起点和目标。下方按钮已接到规则接口，尚未实现的操作会显示对应的 TODO。</p>
+    </header>
+    <label>海图 <select id="level"></select></label>
+    <canvas width="700" height="700" id="board" aria-label="初始海图"></canvas>
+    <nav aria-label="输入样例">
+      <button data-dir="U" aria-label="向上">↑</button><button data-dir="R" aria-label="向右">→</button><button data-dir="D" aria-label="向下">↓</button><button data-dir="L" aria-label="向左">←</button><button id="undo">撤回</button><button id="reset">重航</button><button id="hint">提示</button>
+    </nav>
+    <p id="status" role="status"></p>
+    <p>大写 A / B 代表青帆和橙帆，小写 a / b 代表灯塔。灰块是礁石，⇉ 和 ⇄ 是潮门，⚓ 是定潮浮标。</p>
+  </main>
+  <script src="charts.js"></script>
+  <script src="core.js"></script>
+  <script src="scaffold.js"></script>
+</body>
+</html>
